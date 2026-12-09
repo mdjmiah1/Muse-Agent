@@ -48,6 +48,7 @@ import {
   BulletPointsSlide,
   calculateBlueprintMetadata,
   calculateChronoMetadata,
+  calculateKineticMetadata,
   calculatePowerNetworkMetadata,
   calculatePowersOfTenMetadata,
   CausalDominoChainTemplate,
@@ -85,6 +86,8 @@ import {
   kenBurnsGridMontageDefaultProps,
   KenBurnsGridMontageTemplate,
   KidsStoryMathTemplate,
+  KineticLyricsSubtitleTemplate,
+  kineticSubtitleDefaultProps,
   KineticStatHeroRevealTemplate,
   LessonIntroHookTemplate,
   MagnifierLensInspectTemplate,
@@ -934,6 +937,16 @@ export const RemotionRoot: React.FC = () => (
           width={1920}
           height={1080}
           defaultProps={archivalCreditPillDefaultProps}
+        />
+        <Composition
+          id="KineticLyricsSubtitleTemplate"
+          component={KineticLyricsSubtitleTemplate}
+          durationInFrames={5920}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={kineticSubtitleDefaultProps}
+          calculateMetadata={calculateKineticMetadata}
         />
       </Folder>
       <Folder name="Effects-And-Mockups">

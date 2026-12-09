@@ -38,7 +38,7 @@ Remotion 4.0.546+ (React + TypeScript) দিয়ে KG–Class 12 বাংল�
   - **`science-and-math/` (`Science-And-Math-25D`):** `Science25D16x9Template`, `ExplodedView25DTemplate`, `MathSplit16x9Template`, `ManimHybridTemplate`, `DiagramLabelCalloutTemplate`, `ProcessFlowTemplate`, `MindMapTreeTemplate`, `FormulaSheetSummaryTemplate`, `CodeAlgoDryRunTemplate`।
   - **`exam-and-teaching/` (`Exam-And-Teaching`):** `LessonIntroHookTemplate`, `ChapterSummaryOutroTemplate`, `QuizMcqTemplate`, `FlashcardFlipRecallTemplate`, `CommonMistakeFixTemplate`, `ComparisonSplitTemplate`, `ComparisonSplit`, `BengaliGrammarVocabTemplate`, `KidsStoryMathTemplate`, `BulletPointsSlide`, `DefinitionCard`।
   - **`deshexam/` (`DeshExam`):** `DeshExamLaunch`, `DeshExamQuiz`, `DeshExamResult`।
-  - **`shorts-and-overlays/` (`Shorts-And-Overlays`):** `Shorts9x16Template` (Top 150px, Bottom 360px, Right 120px UI safe-zone), `YouTubeSubscribeNudge`, `ArchivalCreditPillOverlay`।
+  - **`shorts-and-overlays/` (`Shorts-And-Overlays`):** `Shorts9x16Template` (Top 150px, Bottom 360px, Right 120px UI safe-zone), `YouTubeSubscribeNudge`, `ArchivalCreditPillOverlay`, `KineticLyricsSubtitleTemplate`।
   - **`effects-and-mockups/` (`Effects-And-Mockups`):** `MockupGalleryShowcase`, `EffectsGalleryShowcase`, `TvSignalOffEffectDemo`।
 
 ---

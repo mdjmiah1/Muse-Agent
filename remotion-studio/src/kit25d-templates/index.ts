@@ -277,6 +277,16 @@ export {
   defaultProps as archivalCreditPillDefaultProps,
 } from './shorts-and-overlays/ArchivalCreditPillOverlay';
 export type {ArchivalCreditPillProps} from './shorts-and-overlays/ArchivalCreditPillOverlay';
+export {
+  KineticLyricsSubtitleTemplate,
+  calculateKineticMetadata,
+  defaultProps as kineticSubtitleDefaultProps,
+} from './shorts-and-overlays/KineticLyricsSubtitleTemplate';
+export type {
+  KineticProps as KineticLyricsSubtitleProps,
+  LineDef as KineticSubtitleLineDef,
+  Variant as KineticSubtitleVariant,
+} from './shorts-and-overlays/KineticLyricsSubtitleTemplate';
 
 // Category 7: Effects & Physical Mockups
 export {MockupGalleryShowcase} from './effects-and-mockups/MockupGalleryShowcase';

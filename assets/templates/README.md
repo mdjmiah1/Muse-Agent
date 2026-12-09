@@ -100,6 +100,7 @@
 | `Shorts9x16Template` | `1080×1920`, 30 fps | YouTube Shorts / Instagram Reels (Top 150px, Bottom 360px, Right 120px UI safe-zone যুক্ত) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/Shorts9x16Template.tsx` |
 | `YouTubeSubscribeNudge` | `1920×1080`, 30 fps | YouTube Subscribe + Bell অ্যানিমেটেড লোয়ার-থার্ড ওভারলে (কার্সর ক্লিক, `✓ Subscribed`, বেল উইগল ও ক্লিক/ডিং SFX) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/YouTubeSubscribeNudge.tsx` |
 | `ArchivalCreditPillOverlay` | `1920×1080`, 30 fps (Transparent) | আর্কাইভ সূত্র, লোকেশন বা সিমুলেশন ক্রেডিট দেখানোর স্বচ্ছ লোয়ার-থার্ড/কর্নার পিল ওভারলে (১২০ ফ্রেম, পালস ডট ও ৪ কর্নার সাপোর্ট) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/ArchivalCreditPillOverlay.tsx` |
+| `KineticLyricsSubtitleTemplate` | `1920×1080` / `9:16`, 30 fps | ৩৭টি শব্দ-বাই-শব্দ কাইনেটিক বাংলা সাবটাইটেল ও লিরিক্স স্টাইল (`pop`, `karaoke`, `newsTicker`, `stamp`, `emojiSticker`, `all` ইত্যাদি; স্বচ্ছ ওভারলেও সাপোর্টেড) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/KineticLyricsSubtitleTemplate.tsx` |
 
 ## ৭. Effects & Physical Mockups (`effects-and-mockups/` → `StarterTemplates/Effects-And-Mockups`)
 
