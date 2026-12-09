@@ -26,6 +26,12 @@ import {TuktukJog25DDemo} from './kit25d-demos/TuktukJog25DDemo';
 import {
   AnatomyCrossSectionLayersTemplate,
   AnimatedChartStatTemplate,
+  ARCHIVAL_CREDIT_PILL_DURATION,
+  archivalCreditPillDefaultProps,
+  ArchivalCreditPillOverlay,
+  AUDIO_WAVEFORM_SPEECH_DURATION,
+  audioWaveformSpeechDefaultProps,
+  AudioWaveformSpeechTemplate,
   BarChartRaceTemplate,
   BlueprintXrayScannerTemplate,
   blueprintDefaultProps,
@@ -54,6 +60,9 @@ import {
   CommonMistakeFixTemplate,
   ComparisonSplit,
   ComparisonSplitTemplate,
+  COURT_ARTICLE_LAW_DURATION,
+  courtArticleLawDefaultProps,
+  CourtArticleLawTemplate,
   defaultQuizMulti,
   defaultRadarProps,
   DefinitionCard,
@@ -72,6 +81,9 @@ import {
   INTERCEPTED_RADIO_COMMS_DURATION,
   interceptedRadioCommsDefaultProps,
   InterceptedRadioCommsTemplate,
+  KEN_BURNS_GRID_MONTAGE_DURATION,
+  kenBurnsGridMontageDefaultProps,
+  KenBurnsGridMontageTemplate,
   KidsStoryMathTemplate,
   KineticStatHeroRevealTemplate,
   LessonIntroHookTemplate,
@@ -84,6 +96,12 @@ import {
   MockupGalleryShowcase,
   MultiHeadlineMontageTemplate,
   MythVsRealityStampBreakTemplate,
+  NEWSPAPER_FRONT_PAGE_ZOOM_DURATION,
+  NEWSPAPER_FRONT_PAGE_ZOOM_PRO_DURATION,
+  newspaperFrontPageZoomDefaultProps,
+  newspaperFrontPageZoomProDefaultProps,
+  NewspaperFrontPageZoomTemplate,
+  NewspaperFrontPageZoomTemplatePro,
   OfflineMapRouteTemplate,
   ParallaxPhotoCutoutTemplate,
   powerNetworkGraphDefaultProps,
@@ -629,6 +647,51 @@ export const RemotionRoot: React.FC = () => (
           height={1080}
           defaultProps={interceptedRadioCommsDefaultProps}
         />
+        <Composition
+          id="AudioWaveformSpeechTemplate"
+          component={AudioWaveformSpeechTemplate}
+          durationInFrames={AUDIO_WAVEFORM_SPEECH_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={audioWaveformSpeechDefaultProps}
+        />
+        <Composition
+          id="KenBurnsGridMontageTemplate"
+          component={KenBurnsGridMontageTemplate}
+          durationInFrames={KEN_BURNS_GRID_MONTAGE_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={kenBurnsGridMontageDefaultProps}
+        />
+        <Composition
+          id="CourtArticleLawTemplate"
+          component={CourtArticleLawTemplate}
+          durationInFrames={COURT_ARTICLE_LAW_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={courtArticleLawDefaultProps}
+        />
+        <Composition
+          id="NewspaperFrontPageZoomTemplate"
+          component={NewspaperFrontPageZoomTemplate}
+          durationInFrames={NEWSPAPER_FRONT_PAGE_ZOOM_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={newspaperFrontPageZoomDefaultProps}
+        />
+        <Composition
+          id="NewspaperFrontPageZoomTemplatePro"
+          component={NewspaperFrontPageZoomTemplatePro}
+          durationInFrames={NEWSPAPER_FRONT_PAGE_ZOOM_PRO_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={newspaperFrontPageZoomProDefaultProps}
+        />
       </Folder>
       <Folder name="Maps-And-Data">
         <Composition
@@ -862,6 +925,15 @@ export const RemotionRoot: React.FC = () => (
             showPreviewBackdrop: true,
             enableSfx: true,
           }}
+        />
+        <Composition
+          id="ArchivalCreditPillOverlay"
+          component={ArchivalCreditPillOverlay}
+          durationInFrames={ARCHIVAL_CREDIT_PILL_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          defaultProps={archivalCreditPillDefaultProps}
         />
       </Folder>
       <Folder name="Effects-And-Mockups">

@@ -38,6 +38,11 @@
 | `BorderTerritoryShiftProTemplate` | `1920×1080`, 30 fps | Pro আপগ্রেডেড সীমান্ত পরিবর্তন ম্যাপ (পরিবর্তনশীল সীমান্তে ডায়নামিক ক্যামেরা জুম, অটো-সেন্ট্রয়েড লেবেল, হ্যাচড ডিস্পিউটেড জোন ও বেজিয়ার এরিয়া) | `remotion-studio/src/kit25d-templates/documentary-vox/BorderTerritoryShiftProTemplate.tsx` |
 | `StockCrashSpikeChartTemplate` | `1920×1080`, 30 fps | অর্থনীতি, শেয়ার বাজার বা সূচকের উত্থান-পতন লাইন চার্ট, ইভেন্ট পজ-কলআউট, লাল ক্র্যাশ ফ্ল্যাশ ও কী-ইনসাইট বার | `remotion-studio/src/kit25d-templates/documentary-vox/StockCrashSpikeChartTemplate.tsx` |
 | `InterceptedRadioCommsTemplate` | `1920×1080`, 30 fps | মিশন কন্ট্রোল / গোপন রেডিও বার্তা ও টেলিমেট্রি ট্রান্সক্রিপ্ট (CRT স্ক্যানলাইন, অসিলোস্কোপ, ৪৮-বার ওয়েভফর্ম ও ক্রিটিক্যাল অ্যালার্ট) | `remotion-studio/src/kit25d-templates/documentary-vox/InterceptedRadioCommsTemplate.tsx` |
+| `AudioWaveformSpeechTemplate` | `1920×1080`, 30 fps | ঐতিহাসিক ভাষণ, পডকাস্ট ও সাক্ষাৎকার অডিও প্লেয়ার (অ্যানালগ VU মিটার, ৬০-বার হরিজন্টাল/সার্কুলার ওয়েভফর্ম, লাইন হাইলাইট ও লোয়ার-থার্ড — অ্যাভাটারমুক্ত) | `remotion-studio/src/kit25d-templates/documentary-vox/AudioWaveformSpeechTemplate.tsx` |
+| `KenBurnsGridMontageTemplate` | `1920×1080`, 30 fps | ২/৩-ছবির সিনেম্যাটিক B-Roll কোলাজ (`triptych-3`, `split-asym-3`, `dual-wide`) + অটো ফোকাস-গ্লো ও Ken Burns প্যান-জুম | `remotion-studio/src/kit25d-templates/documentary-vox/KenBurnsGridMontageTemplate.tsx` |
+| `CourtArticleLawTemplate` | `1920×1080`, 30 fps | সংবিধান, আইন ও আদালতের রায় ডসিয়ার (দাঁড়িপাল্লা ফিজিক্স, `**...**` হাইলাইটার সোয়াইপ, অভিযোগ বনাম রায় ও গ্যাভেল সিলমোহর) | `remotion-studio/src/kit25d-templates/documentary-vox/CourtArticleLawTemplate.tsx` |
+| `NewspaperFrontPageZoomTemplate` | `1920×1080`, 30 fps | ঐতিহাসিক সংবাদপত্রের প্রথম পাতা স্পিন-ইন, ২.৫ডি ক্যামেরা কলাম জুম, হলুদ মার্কার সুইপ ও আধুনিক বাংলা সারাংশ পিল | `remotion-studio/src/kit25d-templates/documentary-vox/NewspaperFrontPageZoomTemplate.tsx` |
+| `NewspaperFrontPageZoomTemplatePro` | `1920×1080`, 30 fps | HTML/CSS ভিত্তিক Pro সংবাদপত্রের প্রথম পাতা (`Stage`, `interpolateCamera`, `HighlighterSweep`), কলাম জুম ও ভাসমান সারাংশ-পিল | `remotion-studio/src/kit25d-templates/documentary-vox/NewspaperFrontPageZoomTemplatePro.tsx` |
 
 ## ২. Maps, Timelines & Data (`maps-and-data/` → `StarterTemplates/Maps-And-Data`)
 
@@ -94,6 +99,7 @@
 |---|---|---|---|
 | `Shorts9x16Template` | `1080×1920`, 30 fps | YouTube Shorts / Instagram Reels (Top 150px, Bottom 360px, Right 120px UI safe-zone যুক্ত) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/Shorts9x16Template.tsx` |
 | `YouTubeSubscribeNudge` | `1920×1080`, 30 fps | YouTube Subscribe + Bell অ্যানিমেটেড লোয়ার-থার্ড ওভারলে (কার্সর ক্লিক, `✓ Subscribed`, বেল উইগল ও ক্লিক/ডিং SFX) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/YouTubeSubscribeNudge.tsx` |
+| `ArchivalCreditPillOverlay` | `1920×1080`, 30 fps (Transparent) | আর্কাইভ সূত্র, লোকেশন বা সিমুলেশন ক্রেডিট দেখানোর স্বচ্ছ লোয়ার-থার্ড/কর্নার পিল ওভারলে (১২০ ফ্রেম, পালস ডট ও ৪ কর্নার সাপোর্ট) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/ArchivalCreditPillOverlay.tsx` |
 
 ## ৭. Effects & Physical Mockups (`effects-and-mockups/` → `StarterTemplates/Effects-And-Mockups`)
 

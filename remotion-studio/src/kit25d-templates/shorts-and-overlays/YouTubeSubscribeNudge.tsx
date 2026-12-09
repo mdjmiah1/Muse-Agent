@@ -9,8 +9,14 @@ export type YouTubeSubscribeNudgeProps = {
   subscribedText?: string;
   /** চ্যানেল অ্যাভাটার অক্ষর বা সংক্ষিপ্ত লোগো টেক্সট */
   logoMark?: string;
-  /** সরাসরি ভিডিওর ওপর ওভারলে হিসেবে ব্যবহার করলে false দাও; স্টুডিও প্রিভিউয়ে true */
+  /** সরাসরি ভিডিওর ওপর ওভারলে হিসেবে ব্যবহার করলে false (ডিফল্ট); স্টুডিও প্রিভিউয়ে true */
   showPreviewBackdrop?: boolean;
+  /** স্ক্রিনে অবস্থান (ডিফল্ট: 'bottom-right' — ডকুমেন্টারি ক্যাপশনের সাথে না লাগার জন্য) */
+  position?: 'bottom-right' | 'bottom-center' | 'bottom-left';
+  /** নিচের প্রান্ত থেকে পিক্সেল দূরত্ব (ডিফল্ট: 56) */
+  bottomOffset?: number;
+  /** সাইজ স্কেল (ডিফল্ট: 0.86 — ডান কোণে সুন্দর ফিট হওয়ার জন্য) */
+  cardScale?: number;
   enableSfx?: boolean;
   /** মাল্টি-সিন কম্পোজিশনে Sequence-এর নিজস্ব ফ্রেম দৈর্ঘ্য */
   sceneDurationInFrames?: number;
@@ -18,17 +24,20 @@ export type YouTubeSubscribeNudgeProps = {
 
 /**
  * Reusable YouTube Subscribe + Bell Nudge Lower-Third Overlay (1920×1080, 30 fps, 4.5s = 135f).
- * Drop into any MUSE video with `showPreviewBackdrop={false}` inside a `<Sequence from={...}>`.
+ * Drop into any MUSE video inside a `<Sequence from={...}>` — defaults to transparent overlay (`showPreviewBackdrop={false}`).
  * Features smooth entrance, animated cursor click → red Subscribe flips to ✓ Subscribed
  * (key_click.wav) → cursor clicks Bell → bell wiggles with sound waves (console_beep.wav) → smooth exit.
  */
 export const YouTubeSubscribeNudge: React.FC<YouTubeSubscribeNudgeProps> = ({
+  bottomOffset = 56,
+  cardScale = 0.86,
   channelHandle = '@DeshExamAcademy',
   channelName = 'DeshExam Academy',
   enableSfx = true,
   logoMark = 'DE',
+  position = 'bottom-right',
   sceneDurationInFrames,
-  showPreviewBackdrop = true,
+  showPreviewBackdrop = false,
   subscribedText = 'Subscribed',
   subscribeText = 'Subscribe',
 }) => {
@@ -91,7 +100,7 @@ export const YouTubeSubscribeNudge: React.FC<YouTubeSubscribeNudgeProps> = ({
   });
 
   return (
-    <AbsoluteFill style={{ fontFamily: font }}>
+    <AbsoluteFill style={{ fontFamily: font, backgroundColor: 'transparent', pointerEvents: 'none' }}>
       {showPreviewBackdrop ? (
         <>
           <StudioBackdrop frame={frame} gridStyle="dots" theme="cosmos" />
@@ -111,14 +120,29 @@ export const YouTubeSubscribeNudge: React.FC<YouTubeSubscribeNudgeProps> = ({
         </>
       ) : null}
 
-      {/* Lower-Third Centered Positioning (fits cleanly in bottom safe zone) */}
+      {/* Positioned Lower Nudge (defaults to bottom-right so it clears bottom-center captions) */}
       <div
         style={{
-          bottom: showPreviewBackdrop ? 390 : 72,
-          left: '50%',
+          bottom: bottomOffset,
           opacity: enterOpacity,
           position: 'absolute',
-          transform: `translateX(-50%) translateY(${enterY}px) scale(${enterScale})`,
+          ...(position === 'bottom-right'
+            ? {
+                right: 56,
+                transform: `translateY(${enterY}px) scale(${enterScale * cardScale})`,
+                transformOrigin: 'bottom right',
+              }
+            : position === 'bottom-left'
+              ? {
+                  left: 56,
+                  transform: `translateY(${enterY}px) scale(${enterScale * cardScale})`,
+                  transformOrigin: 'bottom left',
+                }
+              : {
+                  left: '50%',
+                  transform: `translateX(-50%) translateY(${enterY}px) scale(${enterScale * cardScale})`,
+                  transformOrigin: 'bottom center',
+                }),
         }}
       >
         <div style={{ height: 220, position: 'relative', width: 780 }}>
@@ -178,7 +202,7 @@ export const YouTubeSubscribeNudge: React.FC<YouTubeSubscribeNudgeProps> = ({
               <div
                 style={{
                   color: '#A1A1AA',
-                  fontFamily: 'system-ui, sans-serif',
+                  fontFamily: `${font}, system-ui, sans-serif`,
                   fontSize: 21,
                   marginTop: 6,
                   overflow: 'hidden',
@@ -201,7 +225,7 @@ export const YouTubeSubscribeNudge: React.FC<YouTubeSubscribeNudgeProps> = ({
                 color: '#FFFFFF',
                 display: 'flex',
                 flexShrink: 0,
-                fontFamily: 'system-ui, sans-serif',
+                fontFamily: `${font}, system-ui, sans-serif`,
                 fontSize: 25,
                 gap: 9,
                 height: 64,

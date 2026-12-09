@@ -189,6 +189,47 @@ export type {
   RadioMessageItem,
   RadioThemeMode,
 } from './documentary-vox/InterceptedRadioCommsTemplate';
+export {
+  AUDIO_WAVEFORM_SPEECH_DURATION,
+  AudioWaveformSpeechTemplate,
+  audioWaveformSpeechDefaultProps,
+} from './documentary-vox/AudioWaveformSpeechTemplate';
+export type {AudioWaveformSpeechProps} from './documentary-vox/AudioWaveformSpeechTemplate';
+export {
+  KEN_BURNS_GRID_MONTAGE_DURATION,
+  KenBurnsGridMontageTemplate,
+  kenBurnsGridMontageDefaultProps,
+} from './documentary-vox/KenBurnsGridMontageTemplate';
+export type {
+  KenBurnsGridMontageProps,
+  MontageLayout,
+  MontageSlot,
+  ZoomDir,
+} from './documentary-vox/KenBurnsGridMontageTemplate';
+export {
+  COURT_ARTICLE_LAW_DURATION,
+  CourtArticleLawTemplate,
+  courtArticleLawDefaultProps,
+} from './documentary-vox/CourtArticleLawTemplate';
+export type {CourtArticleLawProps} from './documentary-vox/CourtArticleLawTemplate';
+export {
+  NEWSPAPER_FRONT_PAGE_ZOOM_DURATION,
+  NewspaperFrontPageZoomTemplate,
+  defaultProps as newspaperFrontPageZoomDefaultProps,
+} from './documentary-vox/NewspaperFrontPageZoomTemplate';
+export type {
+  NewspaperColumn,
+  NewspaperFrontPageZoomProps,
+} from './documentary-vox/NewspaperFrontPageZoomTemplate';
+export {
+  NEWSPAPER_FRONT_PAGE_ZOOM_PRO_DURATION,
+  NewspaperFrontPageZoomTemplatePro,
+  newspaperFrontPageZoomProDefaultProps,
+} from './documentary-vox/NewspaperFrontPageZoomTemplatePro';
+export type {
+  NewspaperColumnPro,
+  NewspaperFrontPageZoomProProps,
+} from './documentary-vox/NewspaperFrontPageZoomTemplatePro';
 
 // Category 2: Maps, Timelines & Data Visualizations
 export {MapFlyoverRouteTemplate} from './maps-and-data/MapFlyoverRouteTemplate';
@@ -230,6 +271,12 @@ export {DeshExamResult} from './deshexam/DeshExamResult';
 // Category 6: Shorts (9:16) & Broadcast Overlays
 export {Shorts9x16Template} from './shorts-and-overlays/Shorts9x16Template';
 export {YouTubeSubscribeNudge} from './shorts-and-overlays/YouTubeSubscribeNudge';
+export {
+  ARCHIVAL_CREDIT_PILL_DURATION,
+  ArchivalCreditPillOverlay,
+  defaultProps as archivalCreditPillDefaultProps,
+} from './shorts-and-overlays/ArchivalCreditPillOverlay';
+export type {ArchivalCreditPillProps} from './shorts-and-overlays/ArchivalCreditPillOverlay';
 
 // Category 7: Effects & Physical Mockups
 export {MockupGalleryShowcase} from './effects-and-mockups/MockupGalleryShowcase';
