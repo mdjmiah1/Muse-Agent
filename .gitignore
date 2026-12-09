@@ -1,0 +1,33 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Node / Remotion dependencies & caches
+node_modules/
+**/node_modules/
+.cache/
+**/.cache/
+remotion-studio/.remotion/
+remotion-studio/build/
+remotion-studio/out/
+remotion-studio/dist/
+
+# Manim intermediate renders & partial caches
+assets/templates/manim/media/
+**/partial_movie_files/
+**/Tex/
+
+# Rendered project outputs & large binaries
+projects/*/09_RENDER/
+projects/*/10_QA/
+projects/*/11_DELIVERY/
+new-presenter.glb
+*.zip
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+nul
