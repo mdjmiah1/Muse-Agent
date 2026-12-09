@@ -1,0 +1,13 @@
+{
+  "project_id": "DEA_SPACE_Chandrayaan3_DEMO",
+  "channel": "DeshExam Academy",
+  "engine": "Google AI Studio — Gemini 2.5 Pro Preview TTS",
+  "model": "gemini-2.5-pro-preview-tts",
+  "voice": "Orus",
+  "language": "bn-IN",
+  "images_source": "Google Flow (Nano Banana 2.1, 2K Upscaled -> 1920x1080)",
+  "duration_seconds": 63.09,
+  "total_frames": 1905,
+  "measured_lufs": -15.5,
+  "measured_true_peak_dbtp": -1.5
+}

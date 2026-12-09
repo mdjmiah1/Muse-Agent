@@ -1,0 +1,14 @@
+/* Gentle camera push: move focus into the next board/diagram view. */
+.muse-camera-move { --muse-camera-duration: 650ms; position: relative; isolation: isolate; overflow: hidden; }
+.muse-camera-move__scene { position: absolute; inset: 0; transform-origin: center; }
+.muse-camera-move__scene--outgoing { transform: scale(1) translate(0,0); opacity: 1; }
+.muse-camera-move__scene--incoming { transform: scale(1.12) translate(3%,2%); opacity: 0; }
+.muse-camera-move.is-transitioning .muse-camera-move__scene--outgoing {
+  animation: muse-camera-out var(--muse-camera-duration) ease-in-out both;
+}
+.muse-camera-move.is-transitioning .muse-camera-move__scene--incoming {
+  animation: muse-camera-in var(--muse-camera-duration) ease-in-out both;
+}
+@keyframes muse-camera-out { to { transform: scale(1.12) translate(-3%,-2%); opacity: 0; } }
+@keyframes muse-camera-in { to { transform: scale(1) translate(0,0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .muse-camera-move { --muse-camera-duration: 1ms; } }

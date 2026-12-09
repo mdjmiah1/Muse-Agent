@@ -1,0 +1,37 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.5.4"
+  },
+  "name": "deshexam-template-sample",
+  "private": true,
+  "scripts": {
+    "preview": "remotion preview",
+    "render": "remotion render DeshExamSample output/sample-3q-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still": "remotion still",
+    "render-v2": "remotion render DeshExamSampleV2 output/sample-3q-v2-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v2": "remotion still DeshExamSampleV2",
+    "render-v3": "remotion render DeshExamSampleV3 output/sample-3q-v3-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v3": "remotion still DeshExamSampleV3",
+    "render-v4": "remotion render DeshExamSampleV4 output/sample-3q-v4-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v4": "remotion still DeshExamSampleV4",
+    "render-v5": "remotion render DeshExamSampleV5 output/sample-3q-v5-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v5": "remotion still DeshExamSampleV5",
+    "render-v6": "remotion render DeshExamSampleV6 output/sample-3q-v6-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v6": "remotion still DeshExamSampleV6",
+    "render-v7": "remotion render DeshExamSampleV7 output/sample-3q-v7-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-v7": "remotion still DeshExamSampleV7",
+    "build:4k": "remotion render DeshExamSampleV7 output/sample-3q-v7-4k.mp4 --scale=2 --crf=16 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "render-gk": "remotion render DeshExamSampleGK output/gk-demo-5q-v1-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "render-gk30q": "remotion render DeshExamSampleGK30Q output/gk-full-30q-v1-raw.mp4 --codec=h264 --image-format=jpeg --concurrency=2 --gl=angle --browser-executable=./.chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "still-gk": "remotion still DeshExamSampleGK"
+  },
+  "version": "1.0.0"
+}

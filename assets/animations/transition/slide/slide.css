@@ -1,0 +1,10 @@
+/* Paired push/slide: outgoing scene moves left as the next scene enters. */
+.muse-slide { --muse-slide-duration: 500ms; position: relative; isolation: isolate; overflow: hidden; }
+.muse-slide__scene { position: absolute; inset: 0; }
+.muse-slide__scene--outgoing { transform: translateX(0); }
+.muse-slide__scene--incoming { transform: translateX(100%); }
+.muse-slide.is-transitioning .muse-slide__scene--outgoing { animation: muse-slide-out var(--muse-slide-duration) cubic-bezier(.4,0,.2,1) both; }
+.muse-slide.is-transitioning .muse-slide__scene--incoming { animation: muse-slide-in var(--muse-slide-duration) cubic-bezier(.4,0,.2,1) both; }
+@keyframes muse-slide-out { to { transform: translateX(-100%); } }
+@keyframes muse-slide-in { to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .muse-slide { --muse-slide-duration: 1ms; } }

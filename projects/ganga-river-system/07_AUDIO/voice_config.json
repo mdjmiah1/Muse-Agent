@@ -1,0 +1,17 @@
+{
+  "project_id": "DEA_GEO_GangaRiver_EP01",
+  "channel": "DeshExam Academy",
+  "engine": "Google AI Studio — Gemini 2.5 Pro Preview TTS",
+  "model": "gemini-2.5-pro-preview-tts",
+  "mode": "single-speaker",
+  "voice": "Orus",
+  "language": "bn-IN",
+  "style_instructions": "Speak in clear, warm, engaging West Bengal Bengali like an expert teacher explaining geography to exam students. Natural steady pace with brief pauses between sentences.",
+  "raw_file": "projects/ganga-river-system/07_AUDIO/vo_raw.wav",
+  "master_file": "projects/ganga-river-system/07_AUDIO/vo_master.mp3",
+  "public_file": "remotion-studio/public/projects/ganga-ep01/vo_master.mp3",
+  "target_lufs": -16,
+  "target_true_peak_dbtp": -1.5,
+  "sample_rate_hz": 48000,
+  "duration_seconds": 171.49
+}

@@ -1,0 +1,8 @@
+Ei folder e apnar Bangla voiceover file ta `voiceover.mp3` name e rakhun.
+
+Original video theke direct audio ber korte চাইলে terminal e run korun:
+ffmpeg -i 1000016387.mp4 -vn -acodec libmp3lame -q:a 2 public/voiceover.mp3
+
+Tarpor `src/FullStory25D.tsx` e giye:
+const ENABLE_VOICEOVER = true;
+kore dilei audio sync hoye jabe!

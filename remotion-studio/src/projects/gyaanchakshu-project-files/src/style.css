@@ -1,0 +1,4 @@
+/* Bengali renders via system Noto Sans Bengali (see DeshExamQuiz.tsx note:
+   @remotion/google-fonts was removed — fonts.gstatic.com is blocked here).
+   No @font-face /fonts URL — that breaks Remotion's webpack bundler. */
+*{box-sizing:border-box;margin:0;padding:0}

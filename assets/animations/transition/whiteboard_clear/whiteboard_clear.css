@@ -1,0 +1,21 @@
+/* Clear the old board, pause on clean white, then reveal the next board. */
+.muse-board-clear {
+  --muse-board-clear-leg: 260ms;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+.muse-board-clear__scene { position: absolute; inset: 0; }
+.muse-board-clear__scene--outgoing { clip-path: inset(0); }
+.muse-board-clear__scene--incoming { clip-path: inset(0 0 0 100%); }
+.muse-board-clear.is-transitioning .muse-board-clear__scene--outgoing {
+  animation: muse-board-erase var(--muse-board-clear-leg) ease-in both;
+}
+.muse-board-clear.is-transitioning .muse-board-clear__scene--incoming {
+  animation: muse-board-write var(--muse-board-clear-leg) ease-out both;
+  animation-delay: calc(var(--muse-board-clear-leg) + 100ms);
+}
+@keyframes muse-board-erase { to { clip-path: inset(0 0 0 100%); } }
+@keyframes muse-board-write { to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .muse-board-clear { --muse-board-clear-leg: 1ms; } }

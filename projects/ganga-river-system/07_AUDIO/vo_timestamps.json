@@ -1,0 +1,19 @@
+{
+  "audio_file": "projects/ganga-river-system/07_AUDIO/vo_master.mp3",
+  "fps": 30,
+  "total_seconds": 171.49,
+  "total_frames": 5160,
+  "beats": [
+    {"id": "S1_Intro", "start_s": 0.0, "end_s": 23.30, "note": "Hook question (0-12.15s) -> Chapter title & 3 roadmap cards (12.15-23.30s)"},
+    {"id": "S2A_ExamTrap", "start_s": 23.30, "end_s": 26.36, "note": "Exam trap opener: প্রথমেই পরীক্ষার সবচেয়ে বড় ফাঁদটা চিনে নাও"},
+    {"id": "S2B_Devprayag25D", "start_s": 26.36, "end_s": 48.50, "note": "Gomukh Bhagirathi (26.36-32.03s) -> Satopanth Alaknanda (32.03-35.77s) -> Devprayag confluence = Ganga (35.77-48.50s)"},
+    {"id": "S3A_MapHaridwar", "start_s": 48.50, "end_s": 62.16, "note": "2525 km flyover start (48.50-53.30s) -> Gangotri to Haridwar plains (53.30-62.16s)"},
+    {"id": "S3B_FiveStates25D", "start_s": 62.16, "end_s": 68.56, "note": "UK, UP, Bihar, Jharkhand, West Bengal 5-state river ribbon"},
+    {"id": "S3C_MapPrayagVaranasi", "start_s": 68.56, "end_s": 80.50, "note": "Prayagraj Triveni Sangam Yamuna (68.56-75.43s) -> Varanasi & Patna (75.43-80.50s)"},
+    {"id": "S3D_FarakkaDelta25D", "start_s": 80.50, "end_s": 93.78, "note": "Farakka split (80.50-82.91s) -> Bhagirathi-Hooghly Kolkata (82.91-88.54s) -> Padma Bangladesh Sundarbans Delta (88.54-93.78s)"},
+    {"id": "S4_TributariesRiver25D", "start_s": 93.78, "end_s": 123.28, "note": "Bank intro (93.78-100.0s) -> 6 Left Bank rivers (100.0-106.33s) -> Koshi Sorrow of Bihar zoom (106.33-111.55s) -> Right Bank Yamuna & Son (111.55-119.75s) -> Damodar Hooghly (119.75-123.28s)"},
+    {"id": "S5A_FlashcardKoshi", "start_s": 123.28, "end_s": 136.20, "note": "Intro (123.28-127.48s) -> Koshi question (127.48-130.93s) -> Think (130.93-133.43s) -> Flip Koshi River (133.43-136.20s)"},
+    {"id": "S5B_OmrDevprayag", "start_s": 136.20, "end_s": 148.00, "note": "OMR question (136.20-141.76s) -> 4 options (141.76-144.96s) -> Option গ Devprayag filled (144.96-148.00s)"},
+    {"id": "S6_Outro", "start_s": 148.00, "end_s": 172.00, "note": "3 recap cards (148.00-156.05s) -> Yamuna comment challenge (156.05-162.54s) -> Subscribe & Ep02 Fundamental Rights (162.54-172.00s)"}
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUSE Crossfade Preview</title>
+  <link rel="stylesheet" href="crossfade.css">
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 1rem; padding: 1.5rem; background: #07132d; color: #fff; }
+    main { width: min(900px, 100%); }
+    .muse-crossfade { width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: #010b63; }
+    .card { display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 2rem; text-align: center; }
+    .card--out { background: linear-gradient(135deg, #010b63, #004cd5); }
+    .card--in { background: linear-gradient(135deg, #01106e, #005ef2); }
+    .eyebrow { color: #8bd7ff; font-size: clamp(.9rem, 2vw, 1.2rem); }
+    h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 3.5rem); }
+    p { margin: 0; color: #e7f4ff; font-size: clamp(1rem, 2.5vw, 1.5rem); }
+    button { border: 0; border-radius: 999px; padding: .8rem 1.2rem; background: #fd9e01; color: #07132d; font: inherit; font-weight: 700; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .note { color: #cbd7ef; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="muse-crossfade" id="transition" aria-label="Crossfade transition preview">
+      <section class="muse-crossfade__scene muse-crossfade__scene--outgoing card card--out" aria-label="প্রথম Scene">
+        <span class="eyebrow">Scene 1 · ধারণা</span>
+        <h1>সমানুপাত কী?</h1>
+        <p>দুটি অনুপাত সমান হলে তাকে সমানুপাত বলে।</p>
+      </section>
+      <section class="muse-crossfade__scene muse-crossfade__scene--incoming card card--in" aria-label="দ্বিতীয় Scene">
+        <span class="eyebrow">Scene 2 · উদাহরণ</span>
+        <h1>২ : ৩ = ৪ : ৬</h1>
+        <p>দুই অনুপাতের মানই ২/৩।</p>
+      </section>
+    </div>
+    <p class="note">Transition-এর সময়: 450 ms (30 fps-এ প্রায় 14 frame)।</p>
+    <button type="button" id="replay">Transition আবার দেখুন</button>
+  </main>
+  <script>
+    const stage = document.querySelector("#transition");
+    const replay = document.querySelector("#replay");
+
+    function playTransition() {
+      stage.classList.remove("is-transitioning");
+      void stage.offsetWidth;
+      stage.classList.add("is-transitioning");
+    }
+
+    replay.addEventListener("click", playTransition);
+    window.addEventListener("load", () => window.setTimeout(playTransition, 400));
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUSE Transition Gallery</title>
+  <link rel="stylesheet" href="crossfade/crossfade.css">
+  <link rel="stylesheet" href="fade/fade.css">
+  <link rel="stylesheet" href="slide/slide.css">
+  <link rel="stylesheet" href="morph/morph.css">
+  <link rel="stylesheet" href="camera_move/camera_move.css">
+  <link rel="stylesheet" href="whiteboard_clear/whiteboard_clear.css">
+  <link rel="stylesheet" href="diagram_to_diagram/diagram_to_diagram.css">
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif; background: #06102a; color: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 2rem clamp(1rem, 4vw, 3rem) 1.4rem; background: linear-gradient(135deg, #010b63, #004cd5); }
+    header h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 3rem); }
+    header p { max-width: 72ch; margin: 0; color: #e7f4ff; }
+    .toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem clamp(1rem, 4vw, 3rem); }
+    button { border: 0; border-radius: 999px; padding: .7rem 1rem; background: #fd9e01; color: #07132d; font: inherit; font-weight: 700; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .toolbar span { color: #cbd7ef; font-size: .95rem; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; padding: 0 clamp(1rem, 4vw, 3rem) 2rem; }
+    .card { min-width: 0; padding: .85rem; border: 1px solid #263b66; border-radius: 18px; background: #0b1937; }
+    .card h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
+    .stage { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #010b63; }
+    .scene { display: grid; align-content: center; justify-items: center; gap: .45rem; padding: 1rem; text-align: center; }
+    .scene small { color: #8bd7ff; font-size: clamp(.7rem, 1.2vw, 1rem); }
+    .scene h3 { margin: 0; font-size: clamp(1.1rem, 2.3vw, 2rem); }
+    .scene p { margin: 0; color: #e7f4ff; font-size: clamp(.75rem, 1.3vw, 1.05rem); }
+    .old { background: linear-gradient(135deg, #010b63, #004cd5); }
+    .new { background: linear-gradient(135deg, #01106e, #005ef2); }
+    .morph-stage { position: relative; display: grid; place-items: center; background: linear-gradient(135deg, #010b63, #004cd5); }
+    .morph-stage { width: 100%; height: 100%; }
+    .morph-stage .muse-morph__object { position: relative; }
+    .morph-stage .label { position: absolute; top: 1rem; left: 0; right: 0; text-align: center; color: #8bd7ff; }
+    .board-old, .board-new { background: #fff; color: #10223e; }
+    .board-old small, .board-new small { color: #005ef2; }
+    .board-old p, .board-new p { color: #10223e; }
+    .diagram { width: min(48%, 220px); height: auto; }
+    .diagram line, .diagram path, .diagram circle { fill: none; stroke: #fd9e01; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .diagram text { fill: #fff; stroke: none; font: 20px sans-serif; }
+    .board-mark { color: #004cd5; font-weight: 700; }
+    .replay { margin-top: .65rem; padding: .55rem .85rem; font-size: .92rem; }
+    .footer-note { padding: 0 clamp(1rem, 4vw, 3rem) 2rem; color: #cbd7ef; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MUSE Transition Gallery</h1>
+    <p>শিক্ষামূলক ভিডিওর Transition-গুলো এক জায়গায় দেখুন। Page খুললে একটির পর একটি চলবে; প্রতিটি card আলাদাভাবে replay করা যায়।</p>
+  </header>
+  <div class="toolbar">
+    <button type="button" id="play-all">সবগুলো আবার চালান</button>
+    <span>Cut timeline-এ সরাসরি হয়, তাই তার আলাদা animation preview নেই।</span>
+  </div>
+  <main class="gallery">
+    <article class="card">
+      <h2>Crossfade</h2>
+      <div class="stage muse-crossfade" data-demo>
+        <section class="muse-crossfade__scene muse-crossfade__scene--outgoing scene old"><small>ধারণা</small><h3>সমানুপাত</h3><p>দুটি অনুপাত সমান।</p></section>
+        <section class="muse-crossfade__scene muse-crossfade__scene--incoming scene new"><small>উদাহরণ</small><h3>২ : ৩ = ৪ : ৬</h3><p>দুই অনুপাতের মান সমান।</p></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Fade Through Navy</h2>
+      <div class="stage muse-fade" data-demo>
+        <section class="muse-fade__scene muse-fade__scene--outgoing scene old"><small>অধ্যায় ১</small><h3>ভগ্নাংশ</h3><p>একটি সম্পূর্ণের সমান ভাগ।</p></section>
+        <section class="muse-fade__scene muse-fade__scene--incoming scene new"><small>অধ্যায় ২</small><h3>১/২</h3><p>দুটি সমান ভাগের একটি।</p></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Slide / Push</h2>
+      <div class="stage muse-slide" data-demo>
+        <section class="muse-slide__scene muse-slide__scene--outgoing scene old"><small>ধাপ ১</small><h3>গুণের ধারণা</h3><p>একই সংখ্যা বারবার যোগ।</p></section>
+        <section class="muse-slide__scene muse-slide__scene--incoming scene new"><small>ধাপ ২</small><h3>৪ × ৩ = ১২</h3><p>৪-কে ৩ বার নিলে ১২।</p></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Shape Morph</h2>
+      <div class="stage morph-stage muse-morph" data-demo>
+        <span class="label">একই আকৃতি ধারাবাহিকভাবে রূপ বদলায়</span><div class="muse-morph__object" aria-label="বৃত্ত থেকে rounded rectangle"></div>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Camera Pan / Slow Zoom</h2>
+      <div class="stage muse-camera-move" data-demo>
+        <section class="muse-camera-move__scene muse-camera-move__scene--outgoing scene old"><small>বড় চিত্র</small><h3>জ্যামিতি</h3><p>চিত্রের অংশে ধীরে ফোকাস নাও।</p></section>
+        <section class="muse-camera-move__scene muse-camera-move__scene--incoming scene new"><small>ফোকাস</small><h3>কোণ = ৯০°</h3><p>সমকোণটি লক্ষ্য করো।</p></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Whiteboard Clear</h2>
+      <div class="stage muse-board-clear" data-demo>
+        <section class="muse-board-clear__scene muse-board-clear__scene--outgoing scene board-old"><small>উদাহরণ ১</small><h3>৩ + ৪ = <span class="board-mark">৭</span></h3><p>আগের হিসাব শেষ।</p></section>
+        <section class="muse-board-clear__scene muse-board-clear__scene--incoming scene board-new"><small>উদাহরণ ২</small><h3>৮ + ৫ = <span class="board-mark">১৩</span></h3><p>নতুন হিসাব শুরু।</p></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+    <article class="card">
+      <h2>Diagram to Diagram</h2>
+      <div class="stage muse-diagram-transition" data-demo>
+        <section class="muse-diagram-transition__scene muse-diagram-transition__scene--outgoing scene"><small>Diagram ১</small><h3>সমকোণ</h3><svg class="diagram" viewBox="0 0 220 150" role="img" aria-label="সমকোণের চিত্র"><path d="M45 120 L45 25 L180 120 Z"/><path d="M45 95 L70 95 L70 120"/><text x="82" y="140">৯০°</text></svg></section>
+        <section class="muse-diagram-transition__scene muse-diagram-transition__scene--incoming scene"><small>Diagram ২</small><h3>ত্রিভুজের কোণ</h3><svg class="diagram" viewBox="0 0 220 150" role="img" aria-label="ত্রিভুজের চিত্র"><path class="muse-diagram__draw" d="M30 120 L105 20 L195 120 Z"/><path class="muse-diagram__draw" d="M30 120 L195 120"/><text x="88" y="145">১৮০°</text></svg></section>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </article>
+  </main>
+  <p class="footer-note">Transition-গুলো demo asset। Final video-তে ব্যবহার করার আগে Scene timing, Voiceover sync এবং বাংলা/সূত্রের পাঠযোগ্যতা যাচাই করুন।</p>
+  <script>
+    const demos = [...document.querySelectorAll('[data-demo]')];
+    const pause = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    function replay(stage) {
+      stage.classList.remove('is-transitioning');
+      void stage.offsetWidth;
+      stage.classList.add('is-transitioning');
+    }
+    async function playAll() {
+      for (const stage of demos) {
+        replay(stage);
+        await pause(1100);
+      }
+    }
+    document.querySelectorAll('.replay').forEach((button, index) => {
+      button.addEventListener('click', () => replay(demos[index]));
+    });
+    document.querySelector('#play-all').addEventListener('click', playAll);
+    window.addEventListener('load', () => window.setTimeout(playAll, 350));
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* MUSE educational crossfade: overlap two full-frame scenes for a calm handoff. */
+.muse-crossfade {
+  --muse-crossfade-duration: 450ms;
+  --muse-crossfade-easing: ease-in-out;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.muse-crossfade__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.muse-crossfade__scene--outgoing {
+  opacity: 1;
+}
+
+.muse-crossfade__scene--incoming {
+  opacity: 0;
+}
+
+.muse-crossfade.is-transitioning .muse-crossfade__scene--outgoing {
+  animation: muse-crossfade-out var(--muse-crossfade-duration)
+    var(--muse-crossfade-easing) both;
+}
+
+.muse-crossfade.is-transitioning .muse-crossfade__scene--incoming {
+  animation: muse-crossfade-in var(--muse-crossfade-duration)
+    var(--muse-crossfade-easing) both;
+}
+
+@keyframes muse-crossfade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes muse-crossfade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muse-crossfade {
+    --muse-crossfade-duration: 1ms;
+  }
+}

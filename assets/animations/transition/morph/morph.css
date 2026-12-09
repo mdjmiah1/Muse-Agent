@@ -1,0 +1,23 @@
+/* Morph one shared geometric object; do not morph unrelated scenes. */
+.muse-morph { --muse-morph-duration: 650ms; display: grid; place-items: center; }
+.muse-morph__object {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #fd9e01;
+  box-shadow: 0 0 36px #fd9e0155;
+  transform: rotate(0deg) scale(1);
+  transition: width var(--muse-morph-duration) cubic-bezier(.2,.7,.2,1),
+    height var(--muse-morph-duration) cubic-bezier(.2,.7,.2,1),
+    border-radius var(--muse-morph-duration) cubic-bezier(.2,.7,.2,1),
+    transform var(--muse-morph-duration) cubic-bezier(.2,.7,.2,1);
+}
+.muse-morph.is-transitioning .muse-morph__object {
+  width: 220px;
+  height: 150px;
+  border-radius: 16px;
+  transform: rotate(0deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .muse-morph { --muse-morph-duration: 1ms; }
+}

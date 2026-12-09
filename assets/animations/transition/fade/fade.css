@@ -1,0 +1,21 @@
+/* Fade through the brand's deep-navy board color. */
+.muse-fade {
+  --muse-fade-leg: 240ms;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #010b63;
+}
+.muse-fade__scene { position: absolute; inset: 0; }
+.muse-fade__scene--outgoing { opacity: 1; }
+.muse-fade__scene--incoming { opacity: 0; }
+.muse-fade.is-transitioning .muse-fade__scene--outgoing {
+  animation: muse-fade-out var(--muse-fade-leg) ease-in both;
+}
+.muse-fade.is-transitioning .muse-fade__scene--incoming {
+  animation: muse-fade-in var(--muse-fade-leg) ease-out both;
+  animation-delay: var(--muse-fade-leg);
+}
+@keyframes muse-fade-out { to { opacity: 0; } }
+@keyframes muse-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .muse-fade { --muse-fade-leg: 1ms; } }

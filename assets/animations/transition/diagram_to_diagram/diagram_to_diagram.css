@@ -1,0 +1,27 @@
+/* Cross to a related diagram, then draw the new diagram's paths. */
+.muse-diagram-transition { --muse-diagram-duration: 240ms; position: relative; isolation: isolate; overflow: hidden; }
+.muse-diagram-transition__scene { position: absolute; inset: 0; }
+.muse-diagram-transition__scene--outgoing { opacity: 1; transform: scale(1); }
+.muse-diagram-transition__scene--incoming { opacity: 0; transform: scale(.98); }
+.muse-diagram-transition.is-transitioning .muse-diagram-transition__scene--outgoing {
+  animation: muse-diagram-out var(--muse-diagram-duration) ease-in both;
+}
+.muse-diagram-transition.is-transitioning .muse-diagram-transition__scene--incoming {
+  animation: muse-diagram-in var(--muse-diagram-duration) ease-out both;
+  animation-delay: var(--muse-diagram-duration);
+}
+.muse-diagram-transition__scene--incoming .muse-diagram__draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+.muse-diagram-transition.is-transitioning .muse-diagram-transition__scene--incoming .muse-diagram__draw {
+  animation: muse-diagram-draw 520ms ease-out both;
+  animation-delay: calc(var(--muse-diagram-duration) + 100ms);
+}
+@keyframes muse-diagram-out { to { opacity: 0; transform: scale(.98); } }
+@keyframes muse-diagram-in { to { opacity: 1; transform: scale(1); } }
+@keyframes muse-diagram-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .muse-diagram-transition { --muse-diagram-duration: 1ms; }
+  .muse-diagram-transition__scene--incoming .muse-diagram__draw { stroke-dashoffset: 0; }
+}
