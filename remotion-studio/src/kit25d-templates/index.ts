@@ -249,11 +249,50 @@ export {ProcessFlowTemplate} from './science-and-math/ProcessFlowTemplate';
 export {MindMapTreeTemplate} from './science-and-math/MindMapTreeTemplate';
 export {FormulaSheetSummaryTemplate} from './science-and-math/FormulaSheetSummaryTemplate';
 export {CodeAlgoDryRunTemplate} from './science-and-math/CodeAlgoDryRunTemplate';
+export {
+  calculateChemReactionMetadata,
+  chemReactionBalancerDefaultProps,
+  chemReactionBalancerSchema,
+  ChemReactionBalancerTemplate,
+} from './science-and-math/chem-balancer/ChemReactionBalancerTemplate';
+export type {
+  ChemElement,
+  ChemReactionBalancerProps,
+  Molecule,
+  ReactionStep,
+} from './science-and-math/chem-balancer/schema';
+export {getTotalDuration as getChemReactionTotalDuration} from './science-and-math/chem-balancer/utils';
+export {
+  QUADRATIC_OPPOSITE_ROOTS_DURATION,
+  QuadraticOppositeRootsKatex,
+  quadraticOppositeRootsSchema,
+} from './science-and-math/QuadraticOppositeRootsKatex';
+export type {
+  Lang as QuadraticKatexLang,
+  Props as QuadraticOppositeRootsProps,
+} from './science-and-math/QuadraticOppositeRootsKatex';
+export {
+  SIMPLE_INTEREST_KATEX_DURATION,
+  SimpleInterestKatex,
+  simpleInterestSchema,
+} from './science-and-math/SimpleInterestKatex';
+export type {
+  Lang as SimpleInterestKatexLang,
+  Props as SimpleInterestKatexProps,
+} from './science-and-math/SimpleInterestKatex';
 
 // Category 4: Exam Prep & General Teaching Slides
 export {LessonIntroHookTemplate} from './exam-and-teaching/LessonIntroHookTemplate';
 export {ChapterSummaryOutroTemplate} from './exam-and-teaching/ChapterSummaryOutroTemplate';
-export {QuizMcqTemplate} from './exam-and-teaching/QuizMcqTemplate';
+export {
+  DEFAULT_MCQ_QUESTIONS,
+  QuizMcqTemplate,
+  calculateQuizMetadata,
+  defaultQuizMcqProps,
+  mcqQuestionSchema,
+  quizMcqSchema,
+} from './exam-and-teaching/QuizMcqTemplate';
+export type {McqQuestion, QuizMcqProps} from './exam-and-teaching/QuizMcqTemplate';
 export {FlashcardFlipRecallTemplate} from './exam-and-teaching/FlashcardFlipRecallTemplate';
 export {CommonMistakeFixTemplate} from './exam-and-teaching/CommonMistakeFixTemplate';
 export {ComparisonSplitTemplate} from './exam-and-teaching/ComparisonSplitTemplate';
@@ -262,6 +301,65 @@ export {BengaliGrammarVocabTemplate} from './exam-and-teaching/BengaliGrammarVoc
 export {KidsStoryMathTemplate} from './exam-and-teaching/KidsStoryMathTemplate';
 export {BulletPointsSlide} from './exam-and-teaching/BulletPointsSlide';
 export {DefinitionCard} from './exam-and-teaching/DefinitionCard';
+export {ThemeCanvas} from './exam-and-teaching/theme-kit/core/ThemeCanvas';
+export {BG_STYLES, THEMES, bgStyleSchema, getTheme, themeIdSchema} from './exam-and-teaching/theme-kit/core/themes';
+export type {BgStyleId, PatternType, ThemeConfig, ThemeId} from './exam-and-teaching/theme-kit/core/themes';
+export {
+  MatchTheFollowingTemplate,
+  calculateMatchMetadata,
+  defaultMatchProps,
+  matchTheFollowingSchema,
+} from './exam-and-teaching/theme-kit/templates/MatchTheFollowing/MatchTheFollowingTemplate';
+export type {MatchTheFollowingProps} from './exam-and-teaching/theme-kit/templates/MatchTheFollowing/schema';
+export {
+  FillInTheBlanksClozeTemplate,
+  calculateClozeMetadata,
+  defaultClozeProps,
+  fillInTheBlanksSchema,
+} from './exam-and-teaching/theme-kit/templates/FillInTheBlanks/FillInTheBlanksClozeTemplate';
+export type {FillInTheBlanksProps} from './exam-and-teaching/theme-kit/templates/FillInTheBlanks/schema';
+export {
+  BonganubadLineByLineTemplate,
+  bonganubadSchema,
+  calculateBonganubadMetadata,
+  defaultBonganubadProps,
+} from './exam-and-teaching/theme-kit/templates/BonganubadLineByLine/BonganubadLineByLineTemplate';
+export type {BonganubadProps} from './exam-and-teaching/theme-kit/templates/BonganubadLineByLine/schema';
+export {
+  DialogueChatScriptTemplate,
+  calculateDialogueMetadata,
+  defaultDialogueProps,
+  dialogueChatScriptSchema,
+} from './exam-and-teaching/theme-kit/templates/DialogueChatScript/DialogueChatScriptTemplate';
+export type {DialogueChatScriptProps} from './exam-and-teaching/theme-kit/templates/DialogueChatScript/schema';
+export {
+  EssayMindmapOutlineTemplate,
+  calculateEssayMetadata,
+  defaultEssayProps,
+  essayMindmapSchema,
+} from './exam-and-teaching/theme-kit/templates/EssayMindmapOutline/EssayMindmapOutlineTemplate';
+export type {EssayMindmapProps} from './exam-and-teaching/theme-kit/templates/EssayMindmapOutline/schema';
+export {
+  GrammarTransformLabTemplate,
+  calculateGrammarMetadata,
+  defaultGrammarProps,
+  grammarTransformLabSchema,
+} from './exam-and-teaching/theme-kit/templates/GrammarTransformLab/GrammarTransformLabTemplate';
+export type {GrammarTransformLabProps} from './exam-and-teaching/theme-kit/templates/GrammarTransformLab/schema';
+export {
+  NewspaperReportFormatTemplate,
+  calculateNewspaperReportMetadata,
+  defaultReportProps,
+  newspaperReportSchema,
+} from './exam-and-teaching/theme-kit/templates/NewspaperReportFormat/NewspaperReportFormatTemplate';
+export type {NewspaperReportProps} from './exam-and-teaching/theme-kit/templates/NewspaperReportFormat/schema';
+export {
+  QuoteFlashcardVSAQTemplate,
+  calculateVsaqMetadata,
+  defaultVsaqProps,
+  quoteFlashcardVSAQSchema,
+} from './exam-and-teaching/theme-kit/templates/QuoteFlashcardVSAQ/QuoteFlashcardVSAQTemplate';
+export type {QuoteFlashcardVSAQProps} from './exam-and-teaching/theme-kit/templates/QuoteFlashcardVSAQ/schema';
 
 // Category 5: DeshExam Academy
 export {DeshExamLaunch} from './deshexam/DeshExamLaunch';
@@ -287,6 +385,16 @@ export type {
   LineDef as KineticSubtitleLineDef,
   Variant as KineticSubtitleVariant,
 } from './shorts-and-overlays/KineticLyricsSubtitleTemplate';
+export {
+  ProductReviewReel,
+  REEL_BG_STYLES,
+  calculateProductReviewMetadata,
+  defaultReviewProps,
+  getReelTimeline,
+  productReviewSchema,
+  reelBgStyleSchema,
+} from './shorts-and-overlays/ProductReviewReel';
+export type {ProductReviewProps, ReelBgStyleId} from './shorts-and-overlays/productReviewSchema';
 
 // Category 7: Effects & Physical Mockups
 export {MockupGalleryShowcase} from './effects-and-mockups/MockupGalleryShowcase';

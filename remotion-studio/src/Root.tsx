@@ -37,6 +37,8 @@ import {
   blueprintDefaultProps,
   BeforeAfterRevealTemplate,
   BengaliGrammarVocabTemplate,
+  bonganubadSchema,
+  BonganubadLineByLineTemplate,
   BookPageFlipRevealTemplate,
   BORDER_TERRITORY_SHIFT_DURATION,
   BORDER_TERRITORY_SHIFT_PRO_DURATION,
@@ -47,13 +49,27 @@ import {
   BrowserResearchScrollZoomTemplate,
   BulletPointsSlide,
   calculateBlueprintMetadata,
+  calculateBonganubadMetadata,
+  calculateChemReactionMetadata,
   calculateChronoMetadata,
+  calculateClozeMetadata,
+  calculateDialogueMetadata,
+  calculateEssayMetadata,
+  calculateGrammarMetadata,
   calculateKineticMetadata,
+  calculateMatchMetadata,
+  calculateNewspaperReportMetadata,
   calculatePowerNetworkMetadata,
   calculatePowersOfTenMetadata,
+  calculateProductReviewMetadata,
+  calculateQuizMetadata,
+  calculateVsaqMetadata,
   CausalDominoChainTemplate,
   ChapterSummaryOutroTemplate,
   ChapterTitleCardCinematicTemplate,
+  chemReactionBalancerDefaultProps,
+  chemReactionBalancerSchema,
+  ChemReactionBalancerTemplate,
   chronoDefaultProps,
   ChronoDialTimeLapseTemplate,
   ClassifiedDossierFolderTemplate,
@@ -71,13 +87,21 @@ import {
   DeshExamQuiz,
   DeshExamResult,
   DiagramLabelCalloutTemplate,
+  dialogueChatScriptSchema,
+  DialogueChatScriptTemplate,
   DocumentaryQuotePhotoTemplate,
   DocumentHighlightCutoutTemplate,
   EffectsGalleryShowcase,
+  essayMindmapSchema,
+  EssayMindmapOutlineTemplate,
   EvidencePinboardConnectTemplate,
   ExplodedView25DTemplate,
+  FillInTheBlanksClozeTemplate,
+  fillInTheBlanksSchema,
   FlashcardFlipRecallTemplate,
   FormulaSheetSummaryTemplate,
+  grammarTransformLabSchema,
+  GrammarTransformLabTemplate,
   HistoricalBioDossierCardTemplate,
   INTERCEPTED_RADIO_COMMS_DURATION,
   interceptedRadioCommsDefaultProps,
@@ -93,6 +117,8 @@ import {
   MagnifierLensInspectTemplate,
   ManimHybridTemplate,
   MapFlyoverRouteTemplate,
+  MatchTheFollowingTemplate,
+  matchTheFollowingSchema,
   MathSplit16x9Template,
   MicrofilmReelCarouselTemplate,
   MindMapTreeTemplate,
@@ -105,6 +131,8 @@ import {
   newspaperFrontPageZoomProDefaultProps,
   NewspaperFrontPageZoomTemplate,
   NewspaperFrontPageZoomTemplatePro,
+  newspaperReportSchema,
+  NewspaperReportFormatTemplate,
   OfflineMapRouteTemplate,
   ParallaxPhotoCutoutTemplate,
   powerNetworkGraphDefaultProps,
@@ -112,12 +140,23 @@ import {
   powersOfTenDefaultProps,
   PowersOfTenTunnelZoomTemplate,
   ProcessFlowTemplate,
+  ProductReviewReel,
+  productReviewSchema,
+  QUADRATIC_OPPOSITE_ROOTS_DURATION,
+  quadraticOppositeRootsSchema,
+  QuadraticOppositeRootsKatex,
+  quizMcqSchema,
   QuizMcqTemplate,
+  quoteFlashcardVSAQSchema,
+  QuoteFlashcardVSAQTemplate,
   RadarPolygonCompareTemplate,
   SatelliteRadarTargetZoomTemplate,
   ScaleSizeComparisonTemplate,
   Science25D16x9Template,
   Shorts9x16Template,
+  SIMPLE_INTEREST_KATEX_DURATION,
+  simpleInterestSchema,
+  SimpleInterestKatex,
   SplitScreenEventCompareTemplate,
   STOCK_CRASH_SPIKE_DURATION,
   stockCrashSpikeChartDefaultProps,
@@ -824,6 +863,39 @@ export const RemotionRoot: React.FC = () => (
             enableSfx: true,
           }}
         />
+        <Composition
+          id="ChemReactionBalancerTemplate"
+          component={ChemReactionBalancerTemplate}
+          durationInFrames={780}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={chemReactionBalancerSchema}
+          defaultProps={chemReactionBalancerDefaultProps}
+          calculateMetadata={calculateChemReactionMetadata}
+        />
+        <Composition
+          id="QuadraticOppositeRootsKatex"
+          component={QuadraticOppositeRootsKatex}
+          durationInFrames={QUADRATIC_OPPOSITE_ROOTS_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={quadraticOppositeRootsSchema}
+          defaultProps={{
+            lang: 'bn' as const,
+          }}
+        />
+        <Composition
+          id="SimpleInterestKatex"
+          component={SimpleInterestKatex}
+          durationInFrames={SIMPLE_INTEREST_KATEX_DURATION}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={simpleInterestSchema}
+          defaultProps={{lang: 'bn' as const, enableAudio: true}}
+        />
       </Folder>
       <Folder name="Characters">
         <Composition id="ArmanCharacterDemo" component={ArmanCharacterDemo} durationInFrames={180} fps={fps} width={1920} height={1080} />
@@ -873,7 +945,50 @@ export const RemotionRoot: React.FC = () => (
             nextEpisodeSubtitle: 'লেন্সের সূত্র, বিবর্ধন ও বোর্ড পরীক্ষার গাণিতিক সমস্যা সমাধান',
           }}
         />
-        <Composition id="QuizMcqTemplate" component={QuizMcqTemplate} durationInFrames={300} fps={fps} width={1920} height={1080} />
+        <Composition
+          id="QuizMcqTemplate"
+          component={QuizMcqTemplate}
+          durationInFrames={840}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={quizMcqSchema}
+          defaultProps={{
+            theme: 'bengal-heritage' as const,
+            bgStyle: 'floating-bokeh' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'জ্ঞান যাচাই — MCQ কুইজ',
+            subtitle: 'সঠিক উত্তরটি ভেবে বেছে নাও',
+            questions: [{
+              id: 'q1',
+              question: 'সালোকসংশ্লেষণে শর্করা তৈরির কার্বন মূলত কোন উৎস থেকে আসে?',
+              options: [
+                'মাটি থেকে',
+                'পানি থেকে',
+                'বাতাসের কার্বন ডাই-অক্সাইড (CO₂)',
+                'সূর্যের আলো থেকে',
+              ],
+              correctIndex: 2,
+              explanation: 'CO₂-এর কার্বন দিয়ে শর্করার কাঠামো তৈরি হয়; মাটি কেবল পানি ও খনিজ লবণ জোগায়।',
+            }, {
+              id: 'q2',
+              question: 'মানবদেহের সবচেয়ে বড় গ্রন্থি কোনটি?',
+              options: ['অগ্ন্যাশয়', 'যকৃত (লিভার)', 'থাইরয়েড', 'পিটুইটারি'],
+              correctIndex: 1,
+              explanation: 'যকৃত (Liver) মানবদেহের সবচেয়ে বড় গ্রন্থি, যা পিত্তরস নিঃসরণ ও বিপাকে মুখ্য ভূমিকা রাখে।',
+            }, {
+              id: 'q3',
+              question: 'শব্দের বেগ নিচের কোন মাধ্যমে সবচেয়ে বেশি হয়?',
+              options: ['শূন্যস্থান', 'বাতাস', 'পানি', 'কঠিন ইস্পাত'],
+              correctIndex: 3,
+              explanation: 'মাধ্যমের ঘনত্ব ও স্থিতিস্থাপকতা বেশি হওয়ায় কঠিন পদার্থে (যেমন ইস্পাতে) শব্দের বেগ সর্বাধিক।',
+            }],
+            framesPerQuestion: 280,
+            revealDelayFrames: 180,
+            showOptionLabels: true,
+          }}
+          calculateMetadata={calculateQuizMetadata}
+        />
         <Composition
           id="FlashcardFlipRecallTemplate"
           component={FlashcardFlipRecallTemplate}
@@ -910,6 +1025,402 @@ export const RemotionRoot: React.FC = () => (
         <Composition id="KidsStoryMathTemplate" component={KidsStoryMathTemplate} durationInFrames={300} fps={fps} width={1920} height={1080} />
         <Composition id="BulletPointsSlide" component={BulletPointsSlide} durationInFrames={300} fps={fps} width={1920} height={1080} />
         <Composition id="DefinitionCard" component={DefinitionCard} durationInFrames={240} fps={fps} width={1920} height={1080} />
+        <Composition
+          id="MatchTheFollowingTemplate"
+          component={MatchTheFollowingTemplate}
+          durationInFrames={405}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={matchTheFollowingSchema}
+          defaultProps={{
+            theme: 'netflix-noir' as const,
+            bgStyle: 'aurora-glow' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'স্তম্ভ মেলাও — বিজ্ঞানী ও আবিষ্কার',
+            subtitle: 'মাধ্যমিক ভৌতবিজ্ঞান ও সাধারণ জ্ঞান',
+            leftColumnTitle: 'বাম স্তম্ভ (বিজ্ঞানী)',
+            rightColumnTitle: 'ডান স্তম্ভ (আবিষ্কার)',
+            leftItems: [{
+              id: 'l1',
+              label: '১. আলেকজান্ডার ফ্লেমিং',
+            }, {
+              id: 'l2',
+              label: '২. জগদীশচন্দ্র বসু',
+            }, {
+              id: 'l3',
+              label: '৩. আইজ্যাক নিউটন',
+            }, {
+              id: 'l4',
+              label: '৪. মারি ক্যুরি',
+            }],
+            rightItems: [{
+              id: 'r1',
+              label: 'ক্রেস্কোগ্রাফ যন্ত্র',
+            }, {
+              id: 'r2',
+              label: 'রেডিয়াম ও পোলোনিয়াম',
+            }, {
+              id: 'r3',
+              label: 'পেনিসিলিন',
+            }, {
+              id: 'r4',
+              label: 'মহাকর্ষ সূত্র',
+            }],
+            matches: [{
+              leftId: 'l1',
+              rightId: 'r3',
+              color: '#38BDF8',
+              note: '১৯২৮ সালে ফ্লেমিং প্রথম অ্যান্টিবায়োটিক পেনিসিলিন আবিষ্কার করেন।',
+            }, {
+              leftId: 'l2',
+              rightId: 'r1',
+              color: '#10B981',
+              note: 'উদ্ভিদের প্রাণ ও বৃদ্ধি মাপার জন্য ক্রেস্কোগ্রাফ যন্ত্র তৈরি করেন।',
+            }, {
+              leftId: 'l3',
+              rightId: 'r4',
+              color: '#F59E0B',
+              note: '১৬৮৭ সালে প্রিন্সিপিয়া ম্যাথমেটিকা গ্রন্থে মহাকর্ষ সূত্র প্রকাশ করেন।',
+            }, {
+              leftId: 'l4',
+              rightId: 'r2',
+              color: '#F43F5E',
+              note: 'তেজস্ক্রিয়তা গবেষণায় দুটি নোবেল পুরস্কার অর্জন করেন।',
+            }],
+            introFrames: 45,
+            framesPerMatch: 75,
+          }}
+          calculateMetadata={calculateMatchMetadata}
+        />
+        <Composition
+          id="FillInTheBlanksClozeTemplate"
+          component={FillInTheBlanksClozeTemplate}
+          durationInFrames={450}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={fillInTheBlanksSchema}
+          defaultProps={{
+            theme: 'chalkboard' as const,
+            bgStyle: 'gradient-mesh' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'শূন্যস্থান পূরণ — সাধারণ বিজ্ঞান ও GK',
+            subtitle: 'সঠিক শব্দটি বেছে নিয়ে শূন্যস্থান পূর্ণ করো',
+            questions: [{
+              id: 'q1',
+              beforeBlank: 'উদ্ভিদের খাদ্য তৈরির প্রক্রিয়াকে',
+              afterBlank: 'বলে।',
+              options: ['শ্বসন', 'সালোকসংশ্লেষ', 'বাষ্পমোচন', 'অভিস্রবণ'],
+              correctAnswer: 'সালোকসংশ্লেষ',
+              explanation: 'সূর্যালোক ও ক্লোরোফিলের উপস্থিতিতে উদ্ভিদ শর্করা জাতীয় খাদ্য তৈরি করে।',
+            }, {
+              id: 'q2',
+              beforeBlank: 'ভারতের সংবিধানের জনক বলা হয়',
+              afterBlank: '-কে।',
+              options: [
+                'মহাত্মা গান্ধী',
+                'জওহরলাল নেহরু',
+                'ড. বি. আর. আম্বেদকর',
+                'সর্দার প্যাটেল',
+              ],
+              correctAnswer: 'ড. বি. আর. আম্বেদকর',
+              explanation: 'তিনি ভারতীয় সংবিধানের খসড়া কমিটির (Drafting Committee) চেয়ারম্যান ছিলেন।',
+            }, {
+              id: 'q3',
+              beforeBlank: 'বায়ুমণ্ডলে সবচেয়ে বেশি পরিমাণে থাকা গ্যাস হলো',
+              afterBlank: '।',
+              options: ['অক্সিজেন', 'কার্বন ডাই-অক্সাইড', 'নাইট্রোজেন', 'আর্গন'],
+              correctAnswer: 'নাইট্রোজেন',
+              explanation: 'বায়ুমণ্ডলের প্রায় ৭৮.০৮% অংশই নাইট্রোজেন গ্যাস দ্বারা গঠিত।',
+            }],
+            framesPerQuestion: 150,
+            revealDelayFrames: 65,
+          }}
+          calculateMetadata={calculateClozeMetadata}
+        />
+        <Composition
+          id="QuoteFlashcardVSAQTemplate"
+          component={QuoteFlashcardVSAQTemplate}
+          durationInFrames={495}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={quoteFlashcardVSAQSchema}
+          defaultProps={{
+            theme: 'vox-paper' as const,
+            bgStyle: 'editorial-waves' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'অতি-সংক্ষিপ্ত প্রশ্নোত্তর (২০ শব্দ)',
+            subtitle: 'মাধ্যমিক বাংলা — গদ্য, পদ্য ও প্রবন্ধ (১ নম্বর)',
+            cards: [
+              {
+                id: 'v1',
+                quote: '“দণ্ডচারি এই মতে”',
+                sourceText: 'সিন্ধুতীরে — সৈয়দ আলাওল',
+                question: 'এক দণ্ড মানে কত সময়?',
+                answer: 'এক দণ্ড মানে ২৪ মিনিট সময়।',
+                highlightWord: '২৪ মিনিট',
+              },
+              {
+                id: 'v2',
+                quote: '“যিনি কানে কলম গুঁজে দুনিয়া খোঁজেন”',
+                sourceText: 'হারিয়ে যাওয়া কালি কলম — শ্রীপান্থ',
+                question: 'তাঁকে কী বলা হয়?',
+                answer: 'যিনি কানে কলম গুঁজে দুনিয়া খোঁজেন, তাঁকে দার্শনিক বলে।',
+                highlightWord: 'দার্শনিক',
+              },
+              {
+                id: 'v3',
+                quote: '“সমস্ত সমতলে ধরে গেল আগুন”',
+                sourceText: 'অসুখী একজন — পাবলো নেরুদা',
+                question: 'সমতলে আগুন ধরার কারণ কী?',
+                answer: 'ভয়াবহ যুদ্ধ শুরু হওয়ার কারণে সমস্ত সমতলে আগুন ধরে গিয়েছিল।',
+                highlightWord: 'ভয়াবহ যুদ্ধ',
+              },
+            ],
+            framesPerCard: 165,
+            answerRevealFrame: 65,
+          }}
+          calculateMetadata={calculateVsaqMetadata}
+        />
+        <Composition
+          id="GrammarTransformLabTemplate"
+          component={GrammarTransformLabTemplate}
+          durationInFrames={540}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={grammarTransformLabSchema}
+          defaultProps={{
+            theme: 'chalkboard' as const,
+            bgStyle: 'floating-bokeh' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'ব্যাকরণ রূপান্তর ল্যাব',
+            subtitle: 'সমাস, বাচ্য ও বাক্য পরিবর্তন — মাধ্যমিক ২০২৬',
+            items: [
+              {
+                id: 'g1',
+                topicTag: 'সমাস নির্ণয়',
+                inputText: 'আকাশবাণী',
+                focusSegment: 'আকাশবাণী',
+                transformLabel: 'ব্যাসবাক্য বিশ্লেষণ',
+                outputText: 'আকাশ থেকে আগত বাণী',
+                ruleBadge: 'মধ্যপদলোপী কর্মধারয় সমাস',
+                explanation: "ব্যাসবাক্যের মধ্যবর্তী 'থেকে আগত' পদটি সমাসবদ্ধ পদে লোপ পেয়েছে।",
+              },
+              {
+                id: 'g2',
+                topicTag: 'বাচ্য পরিবর্তন',
+                inputText: 'বাড়িতে খবর দিয়েছেন।',
+                focusSegment: 'দিয়েছেন',
+                transformLabel: 'কর্মবাচ্যে রূপান্তর',
+                outputText: 'তাঁর দ্বারা বাড়িতে খবর দেওয়া হয়েছে।',
+                ruleBadge: 'কর্তৃবাচ্য → কর্মবাচ্য',
+                explanation: "কর্তার সাথে 'দ্বারা' অনুসর্গ যুক্ত হয়ে ক্রিয়াটি কর্মের অনুগামী হয়েছে।",
+              },
+              {
+                id: 'g3',
+                topicTag: 'বাক্য পরিবর্তন',
+                inputText: 'হয় বাংলা পড়ো, নয় ইংরেজি পড়ো।',
+                focusSegment: 'হয় ... নয়',
+                transformLabel: 'যৌগিক বাক্যে পরিবর্তন',
+                outputText: 'বাংলা পড়ো অথবা ইংরেজি পড়ো।',
+                ruleBadge: 'যৌগিক বাক্য (সংযোজক অব্যয়)',
+                explanation: "দুটি স্বাধীন বাক্যকে 'অথবা' সংযোজক অব্যয় দ্বারা যুক্ত করা হয়েছে।",
+              },
+            ],
+            framesPerItem: 180,
+          }}
+          calculateMetadata={calculateGrammarMetadata}
+        />
+        <Composition
+          id="BonganubadLineByLineTemplate"
+          component={BonganubadLineByLineTemplate}
+          durationInFrames={690}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={bonganubadSchema}
+          defaultProps={{
+            theme: 'midnight-studio' as const,
+            bgStyle: 'aurora-glow' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'চলিত বাংলায় বঙ্গানুবাদ (৪ নম্বর)',
+            subtitle: 'মাধ্যমিক ২০২৬ বাংলা — লাইন-বাই-লাইন অনুবাদ',
+            lines: [
+              {
+                english: 'We are living in an age of Science.',
+                bangla: 'আমরা বিজ্ঞানের যুগে বাস করছি।',
+                vocab: [
+                  {en: 'living', bn: 'বাস করছি'},
+                  {en: 'age of Science', bn: 'বিজ্ঞানের যুগ'},
+                ],
+              },
+              {
+                english: 'Science has discovered and invented many things.',
+                bangla: 'বিজ্ঞান অনেক কিছু আবিষ্কার ও উদ্ভাবন করেছে।',
+                vocab: [
+                  {en: 'discovered', bn: 'আবিষ্কার করেছে'},
+                  {en: 'invented', bn: 'উদ্ভাবন করেছে'},
+                ],
+              },
+              {
+                english: 'Electricity is one of the greatest gifts of Science to man.',
+                bangla: 'বিদ্যুৎ মানুষের প্রতি বিজ্ঞানের অন্যতম শ্রেষ্ঠ উপহার।',
+                vocab: [
+                  {en: 'Electricity', bn: 'বিদ্যুৎ'},
+                  {en: 'greatest gifts', bn: 'শ্রেষ্ঠ উপহার'},
+                ],
+              },
+              {
+                english: 'Electricity has almost changed the mode of our life.',
+                bangla: 'বিদ্যুৎ আমাদের জীবনযাত্রার ধরন প্রায় পাল্টে দিয়েছে।',
+                vocab: [
+                  {en: 'almost changed', bn: 'প্রায় পাল্টে দিয়েছে'},
+                  {en: 'mode of our life', bn: 'জীবনযাত্রার ধরন'},
+                ],
+              },
+            ],
+            framesPerLine: 135,
+            finalSummaryFrames: 150,
+          }}
+          calculateMetadata={calculateBonganubadMetadata}
+        />
+        <Composition
+          id="DialogueChatScriptTemplate"
+          component={DialogueChatScriptTemplate}
+          durationInFrames={480}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={dialogueChatScriptSchema}
+          defaultProps={{
+            theme: 'whiteboard-clean' as const,
+            bgStyle: 'editorial-waves' as const,
+            bgOverlayOpacity: 0.55,
+            title: 'কাল্পনিক সংলাপ — সাবধানে চালাও, জীবন বাঁচাও',
+            subtitle: 'মাধ্যমিক ২০২৬ বাংলা • প্রশ্ন ১০.১ (৫ নম্বর)',
+            leftSpeakerName: 'অর্ক',
+            rightSpeakerName: 'রিয়া',
+            messages: [
+              {
+                speaker: 'left' as const,
+                sectionTag: 'কুশল বিনিময় ও সূচনা',
+                text: 'কী রে রিয়া, কাল রাস্তার মোড়ে বাইক দুর্ঘটনাটা দেখলি?',
+              },
+              {
+                speaker: 'right' as const,
+                text: 'হ্যাঁ রে অর্ক, দেখে খুব খারাপ লাগল। হেলমেট না পরার জন্যই ছেলেটার মাথায় গুরুতর চোট লেগেছে।',
+              },
+              {
+                speaker: 'left' as const,
+                sectionTag: 'মূল বিষয় ও কারণ',
+                text: 'একদম ঠিক! আজকাল অনেকেই দ্রুতগতিতে গাড়ি চালায় আর ট্রাফিক সিগন্যাল মানে না।',
+              },
+              {
+                speaker: 'right' as const,
+                text: 'তাছাড়া গাড়ি চালানোর সময় মোবাইল ফোন ব্যবহার করাটাও বড় দুর্ঘটনার কারণ হয়ে দাঁড়িয়েছে।',
+              },
+              {
+                speaker: 'left' as const,
+                sectionTag: 'সচেতনতা ও উপসংহার',
+                text: "সত্যিই, সরকারের 'সেফ ড্রাইভ সেভ লাইফ' বার্তা সবার মেনে চলা উচিত।",
+              },
+              {
+                speaker: 'right' as const,
+                text: 'ঠিক বলেছিস। মনে রাখতে হবে—সময়ের চেয়ে জীবনের মূল্য অনেক বেশি।',
+              },
+            ],
+            framesPerMessage: 70,
+          }}
+          calculateMetadata={calculateDialogueMetadata}
+        />
+        <Composition
+          id="NewspaperReportFormatTemplate"
+          component={NewspaperReportFormatTemplate}
+          durationInFrames={380}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={newspaperReportSchema}
+          defaultProps={{
+            theme: 'newspaper-archive' as const,
+            bgStyle: 'theme-default' as const,
+            bgOverlayOpacity: 0.55,
+            paperName: 'দৈনিক সংবাদপত্র • প্রতিবেদন ফরম্যাট (৫ নম্বর)',
+            headline: 'রক্তদান জীবনদান: শহরে মহতী স্বেচ্ছায় রক্তদান শিবির অনুষ্ঠিত',
+            dateline: 'নিজস্ব প্রতিনিধি, হাওড়া, ১৫ ফেব্রুয়ারি:',
+            bodyParagraphs: [
+              'গতকাল স্থানীয় তরুণ সংঘ ক্লাবের উদ্যোগে একটি মহতী স্বেচ্ছায় রক্তদান শিবিরের আয়োজন করা হয়। সকাল ৯টায় শিবিরটির আনুষ্ঠানিক উদ্বোধন করেন শহরের বিশিষ্ট চিকিৎসকবৃন্দ।',
+              'এই শিবিরে প্রায় ১২০ জন যুবক-যুবতী স্বতঃস্ফূর্তভাবে রক্তদান করেন। সংগৃহীত রক্ত জেলা ব্লাড ব্যাংকে জমা দেওয়া হয়। ক্লাবের এই মানবিক উদ্যোগকে এলাকাবাসী সাধুবাদ জানিয়েছেন।',
+            ],
+            stepDurationFrames: 95,
+          }}
+          calculateMetadata={calculateNewspaperReportMetadata}
+        />
+        <Composition
+          id="EssayMindmapOutlineTemplate"
+          component={EssayMindmapOutlineTemplate}
+          durationInFrames={550}
+          fps={fps}
+          width={1920}
+          height={1080}
+          schema={essayMindmapSchema}
+          defaultProps={{
+            theme: 'bengal-heritage' as const,
+            bgStyle: 'gradient-mesh' as const,
+            bgOverlayOpacity: 0.55,
+            essayTitle: 'বিজ্ঞানমনস্কতা ও কুসংস্কার',
+            subtitle: 'প্রবন্ধ রচনা ব্লুপ্রিন্ট • ৪০০ শব্দ (১০ নম্বর)',
+            nodes: [
+              {
+                id: 'n1',
+                heading: '১. ভূমিকা',
+                keyPoints: [
+                  'বিজ্ঞানের জয়যাত্রা ও আধুনিক যুগ',
+                  'বৈজ্ঞানিক যন্ত্র ব্যবহার করলেই বিজ্ঞানমনস্ক হওয়া যায় না',
+                ],
+                quote: '“বিজ্ঞান দিয়েছে বেগ, কিন্তু কেড়ে নিয়েছে আবেগ নয়—বরং দিয়েছে যুক্তির আলো।”',
+              },
+              {
+                id: 'n2',
+                heading: '২. বিজ্ঞানমনস্কতা কী?',
+                keyPoints: [
+                  'প্রতিটি ঘটনার পেছনে কার্যকারণ খোঁজা',
+                  'অন্ধবিশ্বাস ত্যাগ করে যুক্তি ও প্রমাণের ওপর নির্ভর করা',
+                ],
+              },
+              {
+                id: 'n3',
+                heading: '৩. সমাজে কুসংস্কারের প্রভাব',
+                keyPoints: [
+                  'ডাইনি প্রথা, ওঝা-গুনিনের ওপর নির্ভরতা ও প্রাণহানি',
+                  'জাতপাত ও সামাজিক অগ্রগতিতে বাধা',
+                ],
+              },
+              {
+                id: 'n4',
+                heading: '৪. দূর করার উপায়',
+                keyPoints: [
+                  'বিজ্ঞানভিত্তিক শিক্ষার প্রসার ও ছাত্রসমাজের ভূমিকা',
+                  'গণমাধ্যম ও বিজ্ঞান মঞ্চের সচেতনতা প্রচার',
+                ],
+                quote: '“যুক্তি দিয়ে বিচার করো, অন্ধবিশ্বাস ত্যাগ করো।”',
+              },
+              {
+                id: 'n5',
+                heading: '৫. উপসংহার',
+                keyPoints: [
+                  'সুস্থ ও প্রগতিশীল সমাজ গড়তে বিজ্ঞানমনস্কতা অপরিহার্য',
+                  'নতুন প্রজন্মের হাত ধরেই কুসংস্কারমুক্ত ভারত গড়ে উঠবে',
+                ],
+              },
+            ],
+            framesPerNode: 110,
+          }}
+          calculateMetadata={calculateEssayMetadata}
+        />
       </Folder>
       <Folder name="Shorts-And-Overlays">
         <Composition id="CaptionStylesDemo" component={CaptionStylesDemo} durationInFrames={270} fps={fps} width={1920} height={1080} />
@@ -947,6 +1458,89 @@ export const RemotionRoot: React.FC = () => (
           height={1080}
           defaultProps={kineticSubtitleDefaultProps}
           calculateMetadata={calculateKineticMetadata}
+        />
+        <Composition
+          id="ProductReviewReel"
+          component={ProductReviewReel}
+          durationInFrames={750}
+          fps={fps}
+          width={1080}
+          height={1920}
+          schema={productReviewSchema}
+          defaultProps={{
+            brand: 'PUMA',
+            productName: 'Mid Impact Full Coverage Dry Cell Training Sports Bra',
+            colorName: 'Puma Black',
+            hookText: 'জিমে ঘামে অস্বস্তি?',
+            hookSub: 'এটা দেখো',
+            featuresTitle: 'মূল ফিচার',
+            features: [
+              {title: 'মিড-ইম্প্যাক্ট সাপোর্ট', note: 'জিম, যোগা, হালকা রানিংয়ের জন্য'},
+              {title: 'ফুল কভারেজ', note: 'ট্রেনিংয়ের সময় আরামদায়ক কভারেজ'},
+              {title: 'dryCELL প্রযুক্তি', note: 'ঘাম শুষে নেওয়ার প্রযুক্তি (Puma-র দাবি)'},
+            ],
+            featuresFootnote: 'dryCELL: Puma-র নিজস্ব বর্ণনা অনুযায়ী',
+            experienceTitle: 'আমার অভিজ্ঞতা',
+            experienceLines: [
+              '[এখানে তোমার নিজের কথা লেখো]',
+              '[সাইজ ও ফিটিং কেমন]',
+              '[কত দিন পরেছ, ধোয়ার পর কেমন]',
+            ],
+            priceLabel: 'Myntra-তে দাম',
+            price: '₹১,০২৫',
+            priceNote: 'দাম বদলাতে পারে',
+            cta: 'লিংক কমেন্টে',
+            ctaQuestion: 'তুমি কোন ব্র্যান্ডের স্পোর্টস ব্রা পরো?',
+            disclosure: 'অ্যাফিলিয়েট লিংক',
+            bgStyle: 'noir-spotlight',
+            bgOverlayOpacity: 0.62,
+            accent: '#E11D48',
+            accent2: '#F5C26B',
+            lightIntensity: 1,
+            lightBlur: 2,
+            grain: true,
+            eyebrow: 'PRODUCT REVIEW',
+            channelName: '[তোমার পেজের নাম]',
+            followText: 'আরও রিভিউ পেতে ফলো করো',
+            captions: [
+              {text: 'জিম বা ওয়ার্কআউটে ঘাম আর সাপোর্ট নিয়ে ঝামেলা? এটা দেখো।', from: 8, to: 86},
+              {text: 'এটা Puma-র মিড-ইম্প্যাক্ট ট্রেনিং স্পোর্টস ব্রা, কালো রঙে।', from: 100, to: 232},
+              {text: 'মাঝারি সাপোর্ট, পুরো কভারেজ, আর ঘাম শুষে নেওয়ার প্রযুক্তি (Puma-র দাবি)।', from: 252, to: 440},
+              {text: 'Myntra-য় দাম এখন ₹১,০২৫। লিংক কমেন্টে।', from: 612, to: 742},
+            ],
+            hookFrames: 90,
+            introFrames: 150,
+            featuresFrames: 210,
+            experienceFrames: 150,
+            ctaFrames: 150,
+            musicVolume: 0.15,
+          }}
+          calculateMetadata={calculateProductReviewMetadata}
+        />
+        <Composition
+          id="SimpleInterestKatex9x16"
+          component={SimpleInterestKatex}
+          durationInFrames={SIMPLE_INTEREST_KATEX_DURATION}
+          fps={fps}
+          width={1080}
+          height={1920}
+          schema={simpleInterestSchema}
+          defaultProps={{
+            lang: 'bn' as const,
+            enableAudio: true,
+          }}
+        />
+        <Composition
+          id="QuadraticOppositeRootsKatex9x16"
+          component={QuadraticOppositeRootsKatex}
+          durationInFrames={QUADRATIC_OPPOSITE_ROOTS_DURATION}
+          fps={fps}
+          width={1080}
+          height={1920}
+          schema={quadraticOppositeRootsSchema}
+          defaultProps={{
+            lang: 'bn' as const,
+          }}
         />
       </Folder>
       <Folder name="Effects-And-Mockups">

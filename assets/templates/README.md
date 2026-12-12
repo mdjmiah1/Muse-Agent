@@ -68,6 +68,9 @@
 | `MindMapTreeTemplate` | `1920×1080`, 30 fps | 2.5D ক্যাটাগরি ট্রি ও মাইন্ড ম্যাপ (রুট → ২–৪টি শাখা → উপ-উদাহরণ পাতা, গ্লোয়িং `FlowCurve`, ক্যামেরা জুম ও বিল্ট-ইন SFX) | `remotion-studio/src/kit25d-templates/science-and-math/MindMapTreeTemplate.tsx` |
 | `FormulaSheetSummaryTemplate` | `1920×1080`, 30 fps | পরীক্ষার সূত্র ও দ্রুত রিভিশন (`KaTeX` ২×২ গ্রিড + প্রতীক পরিচিতি বার) | `remotion-studio/src/kit25d-templates/science-and-math/FormulaSheetSummaryTemplate.tsx` |
 | `CodeAlgoDryRunTemplate` | `1920×1080`, 30 fps | ICT / প্রোগ্রামিং কোড ড্রাই-রান (ল্যাপটপ মকআপ, হাইলাইটেড লাইন, লাইভ RAM ভ্যারিয়েবল ও কনসোল আউটপুট + বিল্ট-ইন SFX) | `remotion-studio/src/kit25d-templates/science-and-math/CodeAlgoDryRunTemplate.tsx` |
+| `ChemReactionBalancerTemplate` | `1920×1080`, `26s` (dynamic, Zod schema + props) | ধাপে ধাপে রাসায়নিক সমীকরণ সমতাকরণ (২.৫ডি সিস-স ব্যালেন্স মিটার, কণা কাউন্ট ও অ্যানিমেটেড সহগ) | `remotion-studio/src/kit25d-templates/science-and-math/chem-balancer/ChemReactionBalancerTemplate.tsx` |
+| `QuadraticOppositeRootsKatex` | `1920×1080` / `1080×1920`, `86.2s` (2586f, Zod schema `bn/en/hi`) | দ্বিঘাত সমীকরণের সমান ও বিপরীত চিহ্নযুক্ত বীজের শর্ত (`ax²+bx+c=0`, KaTeX চকবোর্ড প্যারালাক্স; ১৬:৯ ও `QuadraticOppositeRootsKatex9x16`) | `remotion-studio/src/kit25d-templates/science-and-math/QuadraticOppositeRootsKatex.tsx` |
+| `SimpleInterestKatex` | `1920×1080` / `1080×1920`, `43.3s` (1298f, Zod schema `bn/en/hi` + অডিও) | সরল সুদের অঙ্ক (দ্বিগুণ হওয়ার শর্ত ও সূত্রের বিশ্লেষণ, KaTeX চকবোর্ড + `simple-interest-vo/sfx.wav`; ১৬:৯ ও `SimpleInterestKatex9x16`) | `remotion-studio/src/kit25d-templates/science-and-math/SimpleInterestKatex.tsx` |
 
 ## ৪. Exam & Teaching Slides (`exam-and-teaching/` → `StarterTemplates/Exam-And-Teaching`)
 
@@ -75,7 +78,7 @@
 |---|---|---|---|
 | `LessonIntroHookTemplate` | `1920×1080`, 30 fps | সিনেম্যাটিক ভিডিও ইন্ট্রো ও কৌতূহল হুক (৩-ধাপে: কৌতূহল প্রশ্ন → অধ্যায়ের শিরোনাম → ১–৬ কার্ড রোডম্যাপ) | `remotion-studio/src/kit25d-templates/exam-and-teaching/LessonIntroHookTemplate.tsx` |
 | `ChapterSummaryOutroTemplate` | `1920×1080`, 30 fps | অধ্যায়ের সারাংশ + কমেন্ট চ্যালেঞ্জ ও পরবর্তী পর্বের আউট্রো (৩ রিক্যাপ কার্ড + স্প্লিট ক্লোজিং) | `remotion-studio/src/kit25d-templates/exam-and-teaching/ChapterSummaryOutroTemplate.tsx` |
-| `QuizMcqTemplate` | `1920×1080`, 30 fps | ইন্টার‍্যাক্টিভ MCQ / কুইজ (৩ সেকেন্ড Thinking Timer + উত্তর ও ব্যাখ্যা) | `remotion-studio/src/kit25d-templates/exam-and-teaching/QuizMcqTemplate.tsx` |
+| `QuizMcqTemplate` | `1920×1080`, `18s` (dynamic, 18 themes × 9 BG styles + Zod schema) | ইন্টার‍্যাক্টিভ মাল্টি-প্রশ্ন MCQ কুইজ (১৮ থিম, ২×২ ক/খ/গ/ঘ গ্রিড, কাউন্টডাউন বার ও ব্যাখ্যা ব্যানার) | `remotion-studio/src/kit25d-templates/exam-and-teaching/QuizMcqTemplate.tsx` |
 | `FlashcardFlipRecallTemplate` | `1920×1080`, 30 fps | ৩ডি ফ্লিপ অ্যাক্টিভ-রিকল ফ্ল্যাশকার্ড (ভাবার টাইমার → 3D `rotateY` ফ্লিপ → উত্তর ও ব্যাখ্যা + বিল্ট-ইন SFX) | `remotion-studio/src/kit25d-templates/exam-and-teaching/FlashcardFlipRecallTemplate.tsx` |
 | `CommonMistakeFixTemplate` | `1920×1080`, 30 fps | ভুল বনাম সঠিক / Exam Trap (লাল ক্রস-আউট কার্ড → অ্যানিমেটেড তীর → সবুজ সঠিক কার্ড + প্রমাণ টিপস; KaTeX ও বাংলা উভয় সাপোর্ট) | `remotion-studio/src/kit25d-templates/exam-and-teaching/CommonMistakeFixTemplate.tsx` |
 | `ComparisonSplitTemplate` | `1920×1080`, 30 fps | পাশাপাশি তুলনা (`A vs B` — কোষ, AC/DC, বেগ/দ্রুতি ইত্যাদি) | `remotion-studio/src/kit25d-templates/exam-and-teaching/ComparisonSplitTemplate.tsx` |
@@ -84,6 +87,14 @@
 | `KidsStoryMathTemplate` | `1920×1080`, 30 fps | ছোটদের গল্পভিত্তিক গণিত (`RiggedBunny` + `TallyCountGroup` + আপেল বাগান) | `remotion-studio/src/kit25d-templates/exam-and-teaching/KidsStoryMathTemplate.tsx` |
 | `BulletPointsSlide` | `1920×1080`, 30 fps | মূল পয়েন্ট স্লাইড (গ্লোয়িং প্রগ্রেস রেইল, বাংলা নম্বর ব্যাজ ১–৪ ও `GlassCard` স্পটলাইট) | `remotion-studio/src/kit25d-templates/exam-and-teaching/BulletPointsSlide.tsx` |
 | `DefinitionCard` | `1920×1080`, 30 fps | পরিভাষা ও সংজ্ঞা কার্ড (বাঁয়ে মূল শব্দ হিরো প্যানেল, ডানে শব্দ-বাই-শব্দ সংজ্ঞা, উদাহরণ ও সূত্র) | `remotion-studio/src/kit25d-templates/exam-and-teaching/DefinitionCard.tsx` |
+| `MatchTheFollowingTemplate` | `1920×1080`, `13.5s` (dynamic, 18 themes × 9 BG styles + custom image) | স্তম্ভ মেলাও — অ্যানিমেটেড SVG Bezier লাইন সংযোগ ও ব্যাখ্যা কার্ড (`theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/MatchTheFollowing/MatchTheFollowingTemplate.tsx` |
+| `FillInTheBlanksClozeTemplate` | `1920×1080`, `15s` (dynamic, 18 themes × 9 BG styles + custom image) | শূন্যস্থান পূরণ / ক্লোজ টেস্ট (বড় ফন্টে প্রশ্ন, ২×২ অপশন গ্রিড, থিংকিং টাইমার ও ব্যাখ্যা; `theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/FillInTheBlanks/FillInTheBlanksClozeTemplate.tsx` |
+| `QuoteFlashcardVSAQTemplate` | `1920×1080`, `16.5s` (dynamic, 18 themes × 9 BG styles + custom image) | ২০ শব্দের উদ্ধৃতিভিত্তিক অতি-সংক্ষিপ্ত প্রশ্নোত্তর (VSAQ + কীওয়ার্ড হাইলাইট; `theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/QuoteFlashcardVSAQ/QuoteFlashcardVSAQTemplate.tsx` |
+| `GrammarTransformLabTemplate` | `1920×1080`, `18s` (dynamic, 18 themes × 9 BG styles + custom image) | বাংলা ব্যাকরণ রূপান্তর ল্যাব (সমাস, বাচ্য ও বাক্য পরিবর্তন + সূত্র ব্যাজ; `theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/GrammarTransformLab/GrammarTransformLabTemplate.tsx` |
+| `BonganubadLineByLineTemplate` | `1920×1080`, `23s` (dynamic, 18 themes × 9 BG styles + custom image) | লাইন-বাই-লাইন ইংরেজি থেকে চলিত বাংলা বঙ্গানুবাদ + শব্দার্থ ও চূড়ান্ত অনুবাদ (`theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/BonganubadLineByLine/BonganubadLineByLineTemplate.tsx` |
+| `DialogueChatScriptTemplate` | `1920×1080`, `16s` (dynamic, 18 themes × 9 BG styles + custom image) | দুই বন্ধুর কাল্পনিক সংলাপ চ্যাট-বাবল স্ক্রিপ্ট (মাধ্যমিক/উচ্চমাধ্যমিক বাংলা; `theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/DialogueChatScript/DialogueChatScriptTemplate.tsx` |
+| `NewspaperReportFormatTemplate` | `1920×1080`, `12.7s` (dynamic, 18 themes × 9 BG styles + custom image) | সংবাদপত্রের প্রতিবেদন ফরম্যাট (শিরোনাম, স্থান-তারিখ ও মূল অংশ জোন-বাই-জোন কলআউট; `theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/NewspaperReportFormat/NewspaperReportFormatTemplate.tsx` |
+| `EssayMindmapOutlineTemplate` | `1920×1080`, `18.3s` (dynamic, 18 themes × 9 BG styles + custom image) | ৪০০ শব্দের প্রবন্ধ রচনার মাইন্ডম্যাপ ব্লুপ্রিন্ট ও উদ্ধৃতি কার্ড (`theme-kit`) | `remotion-studio/src/kit25d-templates/exam-and-teaching/theme-kit/templates/EssayMindmapOutline/EssayMindmapOutlineTemplate.tsx` |
 
 ## ৫. DeshExam Academy (`deshexam/` → `StarterTemplates/DeshExam`)
 
@@ -101,6 +112,9 @@
 | `YouTubeSubscribeNudge` | `1920×1080`, 30 fps | YouTube Subscribe + Bell অ্যানিমেটেড লোয়ার-থার্ড ওভারলে (কার্সর ক্লিক, `✓ Subscribed`, বেল উইগল ও ক্লিক/ডিং SFX) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/YouTubeSubscribeNudge.tsx` |
 | `ArchivalCreditPillOverlay` | `1920×1080`, 30 fps (Transparent) | আর্কাইভ সূত্র, লোকেশন বা সিমুলেশন ক্রেডিট দেখানোর স্বচ্ছ লোয়ার-থার্ড/কর্নার পিল ওভারলে (১২০ ফ্রেম, পালস ডট ও ৪ কর্নার সাপোর্ট) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/ArchivalCreditPillOverlay.tsx` |
 | `KineticLyricsSubtitleTemplate` | `1920×1080` / `9:16`, 30 fps | ৩৭টি শব্দ-বাই-শব্দ কাইনেটিক বাংলা সাবটাইটেল ও লিরিক্স স্টাইল (`pop`, `karaoke`, `newsTicker`, `stamp`, `emojiSticker`, `all` ইত্যাদি; স্বচ্ছ ওভারলেও সাপোর্টেড) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/KineticLyricsSubtitleTemplate.tsx` |
+| `ProductReviewReel` | `1080×1920`, `25s` (dynamic, 10 studio BG styles + custom image) | প্রোডাক্ট রিভিউ ভার্টিকাল রিল (হুক, প্রোডাক্ট ইন্ট্রো, ফিচার কার্ড, অভিজ্ঞতা, দাম ও CTA; Reels সেফ-জোন) | `remotion-studio/src/kit25d-templates/shorts-and-overlays/ProductReviewReel.tsx` |
+| `SimpleInterestKatex9x16` | `1080×1920`, `43.3s` (1298f, Zod schema `bn/en/hi`) | সরল সুদের অঙ্কের ৯:১৬ ভার্টিকাল Reels/Shorts সংস্করণ (KaTeX চকবোর্ড + অডিও) | `remotion-studio/src/kit25d-templates/science-and-math/SimpleInterestKatex.tsx` |
+| `QuadraticOppositeRootsKatex9x16` | `1080×1920`, `86.2s` (2586f, Zod schema `bn/en/hi`) | দ্বিঘাত সমীকরণের বীজের শর্তের ৯:১৬ ভার্টিকাল Reels/Shorts সংস্করণ (KaTeX চকবোর্ড) | `remotion-studio/src/kit25d-templates/science-and-math/QuadraticOppositeRootsKatex.tsx` |
 
 ## ৭. Effects & Physical Mockups (`effects-and-mockups/` → `StarterTemplates/Effects-And-Mockups`)
 
