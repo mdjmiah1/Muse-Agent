@@ -17,6 +17,7 @@ import {PF_TOTAL_FRAMES, PanirFonta, PanirFontaShorts} from './projects/panir-fo
 import {JK_TOTAL_FRAMES, Jonaki, JonakiShorts} from './projects/jonaki/Jonaki';
 import {BJ_TOTAL_FRAMES, Bojropat, BojropatShorts} from './projects/bojropat/Bojropat';
 import {AN_TOTAL_FRAMES, Animesh, AnimeshShorts} from './projects/animesh/Animesh';
+import {RD_TOTAL_FRAMES, Rongdhonu, RongdhonuShorts} from './projects/rongdhonu/Rongdhonu';
 import {EP01_TOTAL_FRAMES, GangaRiverEp01} from './projects/ganga-ep01/GangaRiverEp01';
 import {CH3_TOTAL_FRAMES, Chandrayaan3VoxDemo} from './projects/chandrayaan-3/Chandrayaan3VoxDemo';
 import {FullStory25D} from './projects/gadha-story-25d/FullStory25D';
@@ -283,6 +284,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="BojropatShorts" component={BojropatShorts} durationInFrames={BJ_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
       <Composition id="Animesh" component={Animesh} durationInFrames={AN_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
       <Composition id="AnimeshShorts" component={AnimeshShorts} durationInFrames={AN_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Rongdhonu" component={Rongdhonu} durationInFrames={RD_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="RongdhonuShorts" component={RongdhonuShorts} durationInFrames={RD_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
       <Composition id="GadhaStory25D" component={FullStory25D} durationInFrames={4050} fps={fps} width={1080} height={1920} />
       <Composition id="EskerExplainer35s" component={EskerVideo} durationInFrames={ESKER_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
       <Composition id="Gyaanchakshu50Q" component={DeshExamSampleGyaanchakshu50Q} durationInFrames={TOTAL_GYAAN50Q} fps={fps} width={1920} height={1080} />
