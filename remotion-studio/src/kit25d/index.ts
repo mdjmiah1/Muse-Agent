@@ -1,6 +1,6 @@
 export {At, cameraAt, DEFAULT_CAMERA, depthScale, FOCAL, Layer, planeDistance, project, ScreenLayer, Stage, useStage} from './camera';
 export type {CameraKey, CameraState, LayerProps, WorldPoint} from './camera';
-export {Callout} from './callout';
+export {Callout, measureLabelText} from './callout';
 export {DUR, dur, EASE, pop, prog, safeInterpolate, window01} from './easing';
 export {FlowCurve, FlowDots, quadPoint, quadTangent} from './flow';
 export type {Pt} from './flow';

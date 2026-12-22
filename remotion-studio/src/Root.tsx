@@ -3,6 +3,20 @@ import {Composition, Folder} from 'remotion';
 import {AllMotionsDemo} from './AllMotionsDemo';
 import {AllTransitionsDemo} from './AllTransitionsDemo';
 import {PhotosynthesisExplainer} from './projects/photosynthesis/PhotosynthesisExplainer';
+import {PATA_TOTAL_FRAMES, PataSobujKeno} from './projects/pata-sobuj/PataSobujKeno';
+import {PATA_V2_TOTAL_FRAMES, PataSobujKenoV2} from './projects/pata-sobuj/PataSobujKenoV2';
+import {PATA_V3_TOTAL_FRAMES, PataSobujKenoShorts, PataSobujKenoV3} from './projects/pata-sobuj/PataSobujKenoV3';
+import {AKASH_TOTAL_FRAMES, AkashNeelKeno, AkashNeelKenoShorts} from './projects/akash-neel/AkashNeelKeno';
+import {HRIDPINDO_TOTAL_FRAMES, HridpindoShorts, HridpindoVideo} from './projects/hridpindo/Hridpindo';
+import {HRIDPINDO_V3_TOTAL_FRAMES, HridpindoV3Shorts, HridpindoV3Video} from './projects/hridpindo/HridpindoV3';
+import {PANIR_TOTAL_FRAMES, PanirChokro, PanirChokroShorts} from './projects/panir-chokro/PanirChokro';
+import {SURJO_TOTAL_FRAMES, Surjogrohon, SurjogrohonShorts} from './projects/surjogrohon/Surjogrohon';
+import {AGNEO_TOTAL_FRAMES, Agneogiri, AgneogiriShorts} from './projects/agneogiri/Agneogiri';
+import {PC_TOTAL_FRAMES, PressureCooker, PressureCookerShorts} from './projects/pressure-cooker/PressureCooker';
+import {PF_TOTAL_FRAMES, PanirFonta, PanirFontaShorts} from './projects/panir-fonta/PanirFonta';
+import {JK_TOTAL_FRAMES, Jonaki, JonakiShorts} from './projects/jonaki/Jonaki';
+import {BJ_TOTAL_FRAMES, Bojropat, BojropatShorts} from './projects/bojropat/Bojropat';
+import {AN_TOTAL_FRAMES, Animesh, AnimeshShorts} from './projects/animesh/Animesh';
 import {EP01_TOTAL_FRAMES, GangaRiverEp01} from './projects/ganga-ep01/GangaRiverEp01';
 import {CH3_TOTAL_FRAMES, Chandrayaan3VoxDemo} from './projects/chandrayaan-3/Chandrayaan3VoxDemo';
 import {FullStory25D} from './projects/gadha-story-25d/FullStory25D';
@@ -243,6 +257,32 @@ export const RemotionRoot: React.FC = () => (
         height={1080}
       />
       <Composition id="PhotosynthesisExplainerV01" component={PhotosynthesisExplainer} durationInFrames={1943} fps={fps} width={1920} height={1080} />
+      <Composition id="PataSobujKeno" component={PataSobujKeno} durationInFrames={PATA_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PataSobujKenoV2" component={PataSobujKenoV2} durationInFrames={PATA_V2_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PataSobujKenoV3" component={PataSobujKenoV3} durationInFrames={PATA_V3_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PataSobujKenoShorts" component={PataSobujKenoShorts} durationInFrames={PATA_V3_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="AkashNeelKeno" component={AkashNeelKeno} durationInFrames={AKASH_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="AkashNeelKenoShorts" component={AkashNeelKenoShorts} durationInFrames={AKASH_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Hridpindo" component={HridpindoVideo} durationInFrames={HRIDPINDO_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="HridpindoShorts" component={HridpindoShorts} durationInFrames={HRIDPINDO_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="HridpindoV3" component={HridpindoV3Video} durationInFrames={HRIDPINDO_V3_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="HridpindoV3Shorts" component={HridpindoV3Shorts} durationInFrames={HRIDPINDO_V3_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="PanirChokro" component={PanirChokro} durationInFrames={PANIR_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PanirChokroShorts" component={PanirChokroShorts} durationInFrames={PANIR_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Surjogrohon" component={Surjogrohon} durationInFrames={SURJO_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="SurjogrohonShorts" component={SurjogrohonShorts} durationInFrames={SURJO_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Agneogiri" component={Agneogiri} durationInFrames={AGNEO_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="AgneogiriShorts" component={AgneogiriShorts} durationInFrames={AGNEO_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="PressureCooker" component={PressureCooker} durationInFrames={PC_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PressureCookerShorts" component={PressureCookerShorts} durationInFrames={PC_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="PanirFonta" component={PanirFonta} durationInFrames={PF_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="PanirFontaShorts" component={PanirFontaShorts} durationInFrames={PF_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Jonaki" component={Jonaki} durationInFrames={JK_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="JonakiShorts" component={JonakiShorts} durationInFrames={JK_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Bojropat" component={Bojropat} durationInFrames={BJ_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="BojropatShorts" component={BojropatShorts} durationInFrames={BJ_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
+      <Composition id="Animesh" component={Animesh} durationInFrames={AN_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
+      <Composition id="AnimeshShorts" component={AnimeshShorts} durationInFrames={AN_TOTAL_FRAMES} fps={fps} width={1080} height={1920} />
       <Composition id="GadhaStory25D" component={FullStory25D} durationInFrames={4050} fps={fps} width={1080} height={1920} />
       <Composition id="EskerExplainer35s" component={EskerVideo} durationInFrames={ESKER_TOTAL_FRAMES} fps={fps} width={1920} height={1080} />
       <Composition id="Gyaanchakshu50Q" component={DeshExamSampleGyaanchakshu50Q} durationInFrames={TOTAL_GYAAN50Q} fps={fps} width={1920} height={1080} />
